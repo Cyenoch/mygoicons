@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "retrievedAt": "2026-11-23",
+  "retrievedAt": "2026-11-30",
   "collections": [
     {
       "prefix": "lucide",
       "package": "@iconify-json/lucide",
-      "version": "1.2.158",
-      "registryMetadataURL": "https://registry.npmjs.org/@iconify-json%2Flucide/1.2.158",
-      "tarballURL": "https://registry.npmjs.org/@iconify-json/lucide/-/lucide-1.2.158.tgz",
-      "integrity": "sha512-odd13G5/Jv4W+yomId3BjCQ/a1k7QemC0mi+CBvvpl18JBO+sQajKl4F3WtPvFHMnkOQ4d3/BFKShTmBlbG0dg==",
+      "version": "1.2.161",
+      "registryMetadataURL": "https://registry.npmjs.org/@iconify-json%2Flucide/1.2.161",
+      "tarballURL": "https://registry.npmjs.org/@iconify-json/lucide/-/lucide-1.2.161.tgz",
+      "integrity": "sha512-vqnIm6PfUnSnfD1boZSS74iJbYOL+ckFczHNIGFKUQTIynz7E4RH8szrehBPjGIUe1SioCaXsRNgnamDeSAmDg==",
       "integrityVerified": true,
-      "packageGitHead": "6744cda12837ef476527c6283c4b8d684b7efb07",
+      "packageGitHead": "1d1c08c79596db116ec9fd0d6ab323faaeac8212",
       "files": {
         "icons.json": {
-          "sha256": "dc2bc5ff88f009c8bc617497d0cc4abb52271de6e5dbaadf2b86dc0844ff86b9",
-          "bytes": 689188,
+          "sha256": "96e2250ba3a34e873e695ddeb834f4d98d8e9e28353245a69783a191114fc948",
+          "bytes": 701784,
           "archivePath": "package/icons.json"
         },
         "info.json": {
-          "sha256": "82cde87cfc83454de00721776068e2bf0f76144c74ef57c4fc8c79d483146088",
+          "sha256": "07c3ba80b5d0e343d0e6dff6c5fe378f6985a0677399aa62c67dcab54761b160",
           "bytes": 504,
           "archivePath": "package/info.json"
         },
         "package.json": {
-          "sha256": "7f68d719be559054dccbce3f369fcb52f016d23ce686e952af334428ffcb0048",
+          "sha256": "c0f4d9702875bf42a4b2c2a4e8c4e1c7b839b8727e3a0b9bbc2e640c65f3196d",
           "bytes": 626,
           "archivePath": "package/package.json"
         }
       },
       "counts": {
-        "icons": 2184,
-        "aliases": 247
+        "icons": 2226,
+        "aliases": 248
       },
       "license": {
         "metadata": {
@@ -43,9 +43,9 @@
           {
             "file": "LICENSE",
             "upstreamRepository": "https://github.com/lucide-icons/lucide",
-            "upstreamRevision": "e00b2b26350fe4dfb6f5273aa366f94974430903",
+            "upstreamRevision": "44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975",
             "upstreamPath": "LICENSE",
-            "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/LICENSE",
+            "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/LICENSE",
             "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
             "gitBlobSHA1": "718bb3f0e44153809972abed31839375804bf652",
             "bytes": 3208

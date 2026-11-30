@@ -320,6 +320,26 @@
     "sha256": "e40351916f4c85d6a00fa7e0f48d97714b414195a693c58f8b1f3955d91eabe8"
   },
   {
+    "name": "AppWindowMacMinus",
+    "id": "app-window-mac-minus",
+    "sha256": "f569a61c649ab893a0da2dd68d70395ea964e7a69efb4e4cae11487f0a9a9bf7"
+  },
+  {
+    "name": "AppWindowMacPlus",
+    "id": "app-window-mac-plus",
+    "sha256": "89c921f1146f3c0c536d0a3c461ec8efea3ae67b6add5f5e8925957852217fb2"
+  },
+  {
+    "name": "AppWindowMinus",
+    "id": "app-window-minus",
+    "sha256": "ac193ba9250880857ea3cbd30151ac74e08d5c4ab46583683e6ef28e2278a9a6"
+  },
+  {
+    "name": "AppWindowPlus",
+    "id": "app-window-plus",
+    "sha256": "6e8f37d2df9a6030e4cdfbdf50e385c984336895e8288cab66c58cfae38ff160"
+  },
+  {
     "name": "Apple",
     "id": "apple",
     "sha256": "2718a0d2cebd627aa8085d54e69ecd083c2da4badba58dcdd61c816f95536659"
@@ -332,17 +352,17 @@
   {
     "name": "ArchiveArrowDown",
     "id": "archive-arrow-down",
-    "sha256": "739ce33d90f6a6135137c302a3cad20f5844829a156fd9d3aa73009a545fbffa"
+    "sha256": "5edd42532c5605f1206ff6576b41bbd938c52a8b1c74fe3681377d85368fe157"
   },
   {
     "name": "ArchiveArrowUp",
     "id": "archive-arrow-up",
-    "sha256": "cb09eedb048068bfa8ca3791e03e4b79d0c4fed2b5eb71fa240b613f5433fcfe"
+    "sha256": "081ab2b7056c50549cf3e9f7082e0bda745a5f1819a7028586a4a5400e72dc9c"
   },
   {
     "name": "ArchiveRestore",
     "id": "archive-restore",
-    "sha256": "cb09eedb048068bfa8ca3791e03e4b79d0c4fed2b5eb71fa240b613f5433fcfe"
+    "sha256": "081ab2b7056c50549cf3e9f7082e0bda745a5f1819a7028586a4a5400e72dc9c"
   },
   {
     "name": "ArchiveX",
@@ -960,6 +980,11 @@
     "sha256": "4c43ad4dbcdedee33c91da12592027a085b049077328881bc574c45c6997b04b"
   },
   {
+    "name": "Balcony",
+    "id": "balcony",
+    "sha256": "618d791fdd44f9fc68368ea2884198fd29de5ab06cca81b46e74b9bd38027e1e"
+  },
+  {
     "name": "BallWave",
     "id": "ball-wave",
     "sha256": "3a7d90333ecc73bc7c112f10f9ae6808f8281329949a44fac04bf500a3a08b42"
@@ -1565,6 +1590,11 @@
     "sha256": "22204eeeaf20cfef7ca1e7a02b259960c05a25d6cda573d3355af2f3847a3d89"
   },
   {
+    "name": "BowlChopsticks",
+    "id": "bowl-chopsticks",
+    "sha256": "495570d4c714e23e7fe643574d323beb145264a66f659cfb0fa0a3f32dc42af2"
+  },
+  {
     "name": "Box",
     "id": "box",
     "sha256": "b386ba6c2d0a68bb8073f3d7627c5f03be47b0a14d78319cf5a2319424173dec"
@@ -1590,9 +1620,19 @@
     "sha256": "3caf8d43eee9171f4a28fdf8e5d188e6044b495ce524f72bba1619504afcecba"
   },
   {
+    "name": "BoxingGlove",
+    "id": "boxing-glove",
+    "sha256": "2e157c3928ee86b1727b0402e476446783604e815988799756fe148e08a9a159"
+  },
+  {
     "name": "Braces",
     "id": "braces",
     "sha256": "8f343f2a22d3d517d962a3fea5ab866b5cfbe66e7912e74ca11ec56aab1e4781"
+  },
+  {
+    "name": "BracesSigma",
+    "id": "braces-sigma",
+    "sha256": "463fa0299a97b38451e88c20225147a16196256332ccd07a1f1a3631d7eaf0f5"
   },
   {
     "name": "Brackets",
@@ -1792,7 +1832,7 @@
   {
     "name": "CalendarArrowDown",
     "id": "calendar-arrow-down",
-    "sha256": "3e69872c0caf3bcb377158ac186dc7059a14741e8d79034f06521a787fd12456"
+    "sha256": "c1a27038ecd1a68b573ddcc118ef741823ce52ee9e78423bda2e90b6c092bab6"
   },
   {
     "name": "CalendarArrowLeft",
@@ -1807,7 +1847,7 @@
   {
     "name": "CalendarArrowUp",
     "id": "calendar-arrow-up",
-    "sha256": "3e12b2776ddd67255390ce57d0d084226bb53e407123936471b16351861e6f78"
+    "sha256": "0ee443b59f643abde5d2fd7a66bc6eebf8ab3444304c2adbe77643b533d66dca"
   },
   {
     "name": "CalendarCheck",
@@ -2400,6 +2440,11 @@
     "sha256": "647ab20b3d42df13241d429a2a18c0aff2086dd09e83db101dd59760ebc09d5c"
   },
   {
+    "name": "ChevronsDownUpOffset",
+    "id": "chevrons-down-up-offset",
+    "sha256": "07aab8babf7c4c20417fc0d00cc928cefff051a3766b62adb4eb949f551366b6"
+  },
+  {
     "name": "ChevronsFromAxisDashedHorizontal",
     "id": "chevrons-from-axis-dashed-horizontal",
     "sha256": "67c7fe4eb88cc06de1628dc70725aa9aa5030c88288cc09c81c73129f07a2c68"
@@ -2443,6 +2488,11 @@
     "name": "ChevronsRightLeft",
     "id": "chevrons-right-left",
     "sha256": "9bf2de2e709e758a41e6fbba9a0e5902ab9d81623a0aa57238d600b3e1ac0e00"
+  },
+  {
+    "name": "ChevronsRightLeftOffset",
+    "id": "chevrons-right-left-offset",
+    "sha256": "7d5c7a39e1854b6e68694c1920f068e17d472fd8e29b306cffba43e9924b0b66"
   },
   {
     "name": "ChevronsToAxisDashedHorizontal",
@@ -2935,6 +2985,11 @@
     "sha256": "b1e257af1c4ea1868a2d3b8752e7f4127bca5ed3a55c4fbcf1dca75491eafc80"
   },
   {
+    "name": "CircleSpeedLines",
+    "id": "circle-speed-lines",
+    "sha256": "cfeda5d2f53a2d25c41168b046c87c0c7a89ac266e72d475ba47e7c70ae32ef2"
+  },
+  {
     "name": "CircleStar",
     "id": "circle-star",
     "sha256": "d61bdf8819370875ef640e174eae13b249253463328a6aab524dabccc262c060"
@@ -3007,7 +3062,7 @@
   {
     "name": "ClipboardCopy",
     "id": "clipboard-copy",
-    "sha256": "bb325bae8a20289495cf82eadd9bdd4959d355b96a40c799db7e2d298dd552fe"
+    "sha256": "f5c0229e775f1246efa19869d49855bccbcd1532cbbe6c4bf16de812e7e5cd81"
   },
   {
     "name": "ClipboardEdit",
@@ -3027,7 +3082,7 @@
   {
     "name": "ClipboardPaste",
     "id": "clipboard-paste",
-    "sha256": "ffc4c1ea4f4f1860f696a3cb07b3c3af833e811da4eac42bc5d8912d31e38f0b"
+    "sha256": "2289ab75064222156e19b71441124dde5b75bdd26446bb2737a66f4068f93a06"
   },
   {
     "name": "ClipboardPen",
@@ -3132,22 +3187,22 @@
   {
     "name": "ClockArrowDown",
     "id": "clock-arrow-down",
-    "sha256": "7b77de24a76523a400a2c166f261b436f7ae93dd4a45468d6ad3ce293c1de612"
+    "sha256": "461c49f38d15881a7eaa8407f78af8abbb5cfab7de7a01355ab69ee68bfc5293"
   },
   {
     "name": "ClockArrowLeft",
     "id": "clock-arrow-left",
-    "sha256": "9edfda1d7b55bac078bd9af41de2f29b3944004ff193dd47a955daa7763f1846"
+    "sha256": "a1818eb571cc9fdbbb959b3e985a85c51ae996f4b9e2d55c216dbb2e23584e88"
   },
   {
     "name": "ClockArrowRight",
     "id": "clock-arrow-right",
-    "sha256": "b22b045cc5ae9e7e20464452dfa85a402c2b569126c84399485d92ad16fdc8c0"
+    "sha256": "0bb3a63299c3cbdddb52a42c4225c8e59e32539e0666a2a5d8a3ee90d2bd18ba"
   },
   {
     "name": "ClockArrowUp",
     "id": "clock-arrow-up",
-    "sha256": "e21acd1893c09fd3c4dbd798bb3d5d7448efa168f8534a9b6a31abc56487ca01"
+    "sha256": "4fb3dacc2f66b46ff1bc447f53609ea6dd67e7d3682cd542e3a35066ddc6dce7"
   },
   {
     "name": "ClockCheck",
@@ -3202,7 +3257,7 @@
   {
     "name": "CloudDownload",
     "id": "cloud-download",
-    "sha256": "4a12ef2410c7ea62bd9b0f7c5b394cae40dd335c0784f4db4f887b62a03e2656"
+    "sha256": "966801e3728e67a8bcad62b00c2759cf77568dfd962a3abc7501a6a0ffefaabb"
   },
   {
     "name": "CloudDrizzle",
@@ -3277,7 +3332,7 @@
   {
     "name": "CloudUpload",
     "id": "cloud-upload",
-    "sha256": "4e2da646815e7636ed90bcd001835ca057e908dd9a5b5046d4dac462e5c3ad11"
+    "sha256": "8ddaa7f8c469adfc54adc0ecba2a2e51b48dd5b0d1e73c0b8cf7134caf850ad1"
   },
   {
     "name": "Cloudy",
@@ -3348,6 +3403,16 @@
     "name": "Columns2",
     "id": "columns-2",
     "sha256": "56743e11f4f21c35da1bc4e6aefa77301f53971d526ff11beeac9fa4e197c165"
+  },
+  {
+    "name": "Columns2PlusLeft",
+    "id": "columns-2-plus-left",
+    "sha256": "7aa65cb9c264b0c5656b6da3f2170a96345bfa024ee6018cc0a401a0b6c8e2ac"
+  },
+  {
+    "name": "Columns2PlusRight",
+    "id": "columns-2-plus-right",
+    "sha256": "dd39afd039a8df8dc35d2ede3d930adff810b99ac0272106ac35537f9910b0d9"
   },
   {
     "name": "Columns3",
@@ -3897,7 +3962,7 @@
   {
     "name": "DownloadCloud",
     "id": "download-cloud",
-    "sha256": "4a12ef2410c7ea62bd9b0f7c5b394cae40dd335c0784f4db4f887b62a03e2656"
+    "sha256": "966801e3728e67a8bcad62b00c2759cf77568dfd962a3abc7501a6a0ffefaabb"
   },
   {
     "name": "DraftingCompass",
@@ -4033,6 +4098,11 @@
     "name": "Eject",
     "id": "eject",
     "sha256": "36b1eddfe43833a02235da58693b02a8b18a179c9084bf0c9bb81bd02ecd22d4"
+  },
+  {
+    "name": "Elevator",
+    "id": "elevator",
+    "sha256": "d50b01eb3a89ef1b1f6f44cc373175efca59abbcfa11e2ca10ce7438f0037a4a"
   },
   {
     "name": "Ellipse",
@@ -4397,7 +4467,7 @@
   {
     "name": "FileInput",
     "id": "file-input",
-    "sha256": "4af23a1b9ffa8fe3f11c876af3cc7e543d2648a77d83220b9ef779ed223b76b8"
+    "sha256": "71c540f919ff7cfe047a7ab2857750dfa4ca50e772e5b562f0a15ea6147beb5e"
   },
   {
     "name": "FileJSON",
@@ -4457,7 +4527,7 @@
   {
     "name": "FileOutput",
     "id": "file-output",
-    "sha256": "ded388bb6eef1ea2521b216bc53c894594cecfdcb092141ba3d8bfc7d2c1217b"
+    "sha256": "e8d8fbe56deb0f0e108b64c8225feab47b8be4243744c5aa0c3b442a665aeaf3"
   },
   {
     "name": "FilePen",
@@ -4563,6 +4633,11 @@
     "name": "FileText",
     "id": "file-text",
     "sha256": "567a5b42663a9d0f7eb4f1e9bc0ab367dd358c46f749df4ccacef39fb20afea7"
+  },
+  {
+    "name": "FileTextSparkles",
+    "id": "file-text-sparkles",
+    "sha256": "1d41f455c7d86899ee7e537160a69d170f7acaae9cff744659f597f6a0762fb6"
   },
   {
     "name": "FileType",
@@ -4872,7 +4947,7 @@
   {
     "name": "FolderInput",
     "id": "folder-input",
-    "sha256": "524c602fcb1abc723067b24c8fc40012ed7c7aba14f004e3aa4d6c0ec1193eb5"
+    "sha256": "69c666cc65b1da4c42f433ec46c9fb88447712fd4caf78f9f46025dd17ecda4a"
   },
   {
     "name": "FolderKanban",
@@ -4912,7 +4987,7 @@
   {
     "name": "FolderOutput",
     "id": "folder-output",
-    "sha256": "7c158a91ccd26a14d7ee0d8fcc95abaa514538aa4f9bab3ccedc808897bb6c2f"
+    "sha256": "153bdddaa02b7db1e78eca9de507677492d6812c883cf540a82b8da6e26c22ee"
   },
   {
     "name": "FolderPen",
@@ -5310,6 +5385,11 @@
     "sha256": "b7b5cf102a599af3d89f038f11dc457d02b744eccdbf118024616ab233be66e8"
   },
   {
+    "name": "GlobeClock",
+    "id": "globe-clock",
+    "sha256": "fb1b5549a0ebec9bc90d86e2e441d656ccdcfb90d6c70acdeafb8a34d65c1cd6"
+  },
+  {
     "name": "GlobeCode",
     "id": "globe-code",
     "sha256": "c2ed5b2a798873c3f48c32eebd21b7b9a2599a172999e85047d4ce5f9efb90e6"
@@ -5358,6 +5438,11 @@
     "name": "GraphHub",
     "id": "graph-hub",
     "sha256": "0864aee3f5955b43556fb64481fa4fab4ca0ab9e80ad70dd19b3e906cc0a059c"
+  },
+  {
+    "name": "GraphPath",
+    "id": "graph-path",
+    "sha256": "0862ff872a9307537deb6dffd40de0b6939790ccf37c9cc2a0181beddc244f74"
   },
   {
     "name": "GraphRing",
@@ -5557,12 +5642,12 @@
   {
     "name": "HardDriveDownload",
     "id": "hard-drive-download",
-    "sha256": "b9eebd7ca82cbbddb0996707ee46c9ee8f1bf9de0784acc7c24e7fb07406d9a3"
+    "sha256": "69543da586aab754088d71e5fecac4a8d835b7dcb54d3b6579ef131f3f8fda5d"
   },
   {
     "name": "HardDriveUpload",
     "id": "hard-drive-upload",
-    "sha256": "f284e06dffdc690bb84579b5f8c873ee961c5191e94dc2a9ca8fe560fa79a133"
+    "sha256": "8d02d5b6edca89e12a645f7cef592645d8ccd5ac2df2a2f2deeb8176108e2729"
   },
   {
     "name": "HardHat",
@@ -5730,6 +5815,11 @@
     "sha256": "24f8a377be67950d56138f302a818043b7da85dccbe2aa68a91b8c52ba5c3c8d"
   },
   {
+    "name": "Hole",
+    "id": "hole",
+    "sha256": "b238a267ed9687062ab72676bf84661b445a229a9ab5250832358dada8eea452"
+  },
+  {
     "name": "Home",
     "id": "home",
     "sha256": "be35feb6a37bf6318f808fd8b97e16436fc6c0b31336584ef4c1e6bdc6eb6c2a"
@@ -5873,6 +5963,11 @@
     "name": "ImagePlus",
     "id": "image-plus",
     "sha256": "e6adfe6689ee486a6af65a63eb913d9273f0d63e929ccb50f5d0002edf97ca48"
+  },
+  {
+    "name": "ImageSparkles",
+    "id": "image-sparkles",
+    "sha256": "7e769fc2a5139c53bb0989b5a0c9bf6abd0c30e19bece12e6b23c9b124e15815"
   },
   {
     "name": "ImageUp",
@@ -6537,7 +6632,7 @@
   {
     "name": "ListClock",
     "id": "list-clock",
-    "sha256": "f68a389fa65d9fc8954f8aced69a5045e01ec090665e8349b320803c1e30abe4"
+    "sha256": "888635d814089ed8b68fe0bdf3083aaf9a315d0648164637eb8993a99b82cb84"
   },
   {
     "name": "ListCollapse",
@@ -6628,6 +6723,11 @@
     "name": "ListX",
     "id": "list-x",
     "sha256": "eb8d94a1ea3db3bc135841d64415cb0416318d0907f9a8a9447b6063b48bbb03"
+  },
+  {
+    "name": "ListXCorner",
+    "id": "list-x-corner",
+    "sha256": "c75c2c50d59e2ffde78492c0857ac10ec7cd17da1d28158b5b6c2baa6f0f43ae"
   },
   {
     "name": "Loader",
@@ -6788,6 +6888,11 @@
     "name": "MailSearch",
     "id": "mail-search",
     "sha256": "e5be12a81dddfdbb4f09bc9983dfae470e9475bc4d9411ad911892e3e712b9f8"
+  },
+  {
+    "name": "MailSend",
+    "id": "mail-send",
+    "sha256": "7f61e08b073000ee50022e74c446ca24926ae2816bdc8e554dd3c7b8ff786788"
   },
   {
     "name": "MailWarning",
@@ -7062,7 +7167,7 @@
   {
     "name": "MessageCircleReply",
     "id": "message-circle-reply",
-    "sha256": "8cf3c34a5e3e979e72be4387195c51fcb963a91ef62e1ffc62785bf1894f904d"
+    "sha256": "575dcbba5d0631703b7c7d6446187d8dba82b4a80d842077f111a9560fe3b065"
   },
   {
     "name": "MessageCircleText",
@@ -7147,7 +7252,7 @@
   {
     "name": "MessageSquareReply",
     "id": "message-square-reply",
-    "sha256": "8d54fc861d82b1e5e29f1d8316719b0cc0f602a2dbfd815667426ccfedb72b6a"
+    "sha256": "3152dcd485f30770f4fc21f6c811194fe27962630aae0f38be3a362c7c52cf70"
   },
   {
     "name": "MessageSquareShare",
@@ -7342,7 +7447,7 @@
   {
     "name": "MonitorSmartphone",
     "id": "monitor-smartphone",
-    "sha256": "d136798e9e8d5b7c0ed8cb6f67153c2a13f0e50b39ab6c9545fff3ede7da0d0a"
+    "sha256": "4a8a633b1ebde0e3bfb6d77be6b63de44dda00b53a4cecc218c4466304e8feac"
   },
   {
     "name": "MonitorSpeaker",
@@ -7755,6 +7860,11 @@
     "sha256": "2f0f1891bab4a3e83be8d5e04f8d3c069c5f4371b936d11a3310ab3d0a0a34cf"
   },
   {
+    "name": "PackageArrowBendUpLeft",
+    "id": "package-arrow-bend-up-left",
+    "sha256": "716e0dbeb274c69200c6f583c978be52406c2b7ee182b094725e0766f9e916f3"
+  },
+  {
     "name": "PackageCheck",
     "id": "package-check",
     "sha256": "a59052d21a2a5f1f2c7fa268100107e49e7177b785cd7e513b2cf082cc4a2e04"
@@ -8027,7 +8137,7 @@
   {
     "name": "PartyPopper",
     "id": "party-popper",
-    "sha256": "43f674b66e3df207d13ae583735e1a3a912343b3caf67a1bfcecf61dfdf49c76"
+    "sha256": "b34640041a5549facd3e459713dd9e7c4b982050cdf3eaa84149353d1f183dbb"
   },
   {
     "name": "Pause",
@@ -8293,6 +8403,11 @@
     "name": "PlaneLanding",
     "id": "plane-landing",
     "sha256": "519014050f3014e2a4763028c3403b0cd465dc22949426ce2d873e63de3e836a"
+  },
+  {
+    "name": "PlaneOff",
+    "id": "plane-off",
+    "sha256": "c9941dac62d8e85299cd17b40027f538dbff13e4ce0265354ebbcd937c8390e6"
   },
   {
     "name": "PlaneTakeoff",
@@ -8632,7 +8747,17 @@
   {
     "name": "RectangleHorizontal",
     "id": "rectangle-horizontal",
-    "sha256": "ab0a1dd0267c9e3b9a02223e1cb3705f986ff792a6dd7e18a9eaae78dd8e3bd9"
+    "sha256": "2b220bbbbc307264ec5e1d47f11cf0f564560bab79c635710650c3a6bb8cf0cf"
+  },
+  {
+    "name": "RectangleHorizontalPlay",
+    "id": "rectangle-horizontal-play",
+    "sha256": "865e56af246b486e2a4d92c2df6c4bd865e232e24c6c6db0d8de18a6cd72403c"
+  },
+  {
+    "name": "RectangleHorizontalPlus",
+    "id": "rectangle-horizontal-plus",
+    "sha256": "8bb959f62f2ab74dcba88ac38303353d0daf4dcdbf3b57d39a80721259b6624f"
   },
   {
     "name": "RectangleLandscapePlay",
@@ -8642,7 +8767,7 @@
   {
     "name": "RectangleVertical",
     "id": "rectangle-vertical",
-    "sha256": "cb19a9ceaa958ad2a8e74a067a52d6fc84ea418a3f6be7975b505816af6f85b0"
+    "sha256": "e6832582a4b09131e013627b5df0c7a5d50e268ca2ab493ecd400c20bd2d5680"
   },
   {
     "name": "Recycle",
@@ -8863,6 +8988,16 @@
     "name": "Rows2",
     "id": "rows-2",
     "sha256": "4898be75952081fd9c2c7c43dd871d3a267d71bdbd6c3d3f32d68fae9276338d"
+  },
+  {
+    "name": "Rows2PlusBottom",
+    "id": "rows-2-plus-bottom",
+    "sha256": "e126e2daabeb0d572ef06b82fa6c6546774abd1d38ea4ec1b56eb55dc126b9d8"
+  },
+  {
+    "name": "Rows2PlusTop",
+    "id": "rows-2-plus-top",
+    "sha256": "a2864d58c4bef0512e45d3cf30d12b4997ef7bf86e780b6a60cba8bc85a9582b"
   },
   {
     "name": "Rows3",
@@ -9093,6 +9228,11 @@
     "name": "Screw",
     "id": "screw",
     "sha256": "aaf1223955db6c9928fc44fdd7da50de585555153bc244f8ee671a684eb53566"
+  },
+  {
+    "name": "Screwdriver",
+    "id": "screwdriver",
+    "sha256": "b6970fdb6a32459ae75c246133727e967427b04cdf13a6963575410d1ecee885"
   },
   {
     "name": "Scroll",
@@ -9457,7 +9597,7 @@
   {
     "name": "SigmaSquare",
     "id": "sigma-square",
-    "sha256": "519ab7a706fbc929c5d9068f3b2263b9b9135414d7e6e281b8f2092c36f46440"
+    "sha256": "89fa50688d5fa81ef06a0dd78882acb3782f39f4fb49a17ea03bf18f64615553"
   },
   {
     "name": "Signal",
@@ -9567,22 +9707,22 @@
   {
     "name": "Smartphone",
     "id": "smartphone",
-    "sha256": "e3ba648cc8a6df6ca857eef1b4f24ee463b7efbc225396d31381548b2781b3cc"
+    "sha256": "2bc1b820e988ae34bcf74b5e672455874eb43743f315f90841469c3fc8293eba"
   },
   {
     "name": "SmartphoneCharging",
     "id": "smartphone-charging",
-    "sha256": "d663a80767947373e184b4ec8737547af1802ecb2d55084ec167ab219050e3c9"
+    "sha256": "a002145694f801f93907355c6ff7caf660d61334d15246e31e58ce31cc06f5cc"
   },
   {
     "name": "SmartphoneNFC",
     "id": "smartphone-nfc",
-    "sha256": "860399d11b245afc41cf153f8444352f85aee92f7c74d6c4f5be94226cf391c7"
+    "sha256": "5620c29aad231e2b758cdd569c5bec5b3da4c3c4f3757b0d077015ece2337a94"
   },
   {
     "name": "SmartphoneUserRound",
     "id": "smartphone-user-round",
-    "sha256": "fafebb31f4660279996cfa8fa4bc824d805ff51952f8a1484241dbcc13c4cdc9"
+    "sha256": "4a52ba4f61763cc6ee8456e558e85d60d681758eda90bec9088cb64ab8a75bec"
   },
   {
     "name": "Smile",
@@ -10335,6 +10475,11 @@
     "sha256": "7aeeb9f2e73514ad367c9b918c31a5d77998c6d62e48b6e5c1f0626498a5a196"
   },
   {
+    "name": "SquarePlusCorner",
+    "id": "square-plus-corner",
+    "sha256": "b816268eefc879fb955de7dec3431f8caeb8e1dedee09753e3026df2e0aba30f"
+  },
+  {
     "name": "SquarePower",
     "id": "square-power",
     "sha256": "64d86fd92e2adfd0f806acc2d0e7fba9b251f02e1f7d4bf062e0c732f19ebcb1"
@@ -10357,7 +10502,7 @@
   {
     "name": "SquareSigma",
     "id": "square-sigma",
-    "sha256": "519ab7a706fbc929c5d9068f3b2263b9b9135414d7e6e281b8f2092c36f46440"
+    "sha256": "89fa50688d5fa81ef06a0dd78882acb3782f39f4fb49a17ea03bf18f64615553"
   },
   {
     "name": "SquareSlash",
@@ -10410,6 +10555,51 @@
     "sha256": "fbd72d5c3f8858394a2e2c5eac4c00bcc17813bc05a954a66a3466a458b49ddc"
   },
   {
+    "name": "SquareTextAlignBottomCenter",
+    "id": "square-text-align-bottom-center",
+    "sha256": "1817cc3fc337008d685c7a19cdabaaec6d226a4ea441a2032f81f0c0d9bcfa96"
+  },
+  {
+    "name": "SquareTextAlignBottomLeft",
+    "id": "square-text-align-bottom-left",
+    "sha256": "7fdf1dd7783dd947ec110b58d6a97d03ea863898f0a7a1fa4695c51bd8054dfb"
+  },
+  {
+    "name": "SquareTextAlignBottomRight",
+    "id": "square-text-align-bottom-right",
+    "sha256": "d63e5af0751bbe32fa358356bcf1860d95bacfebd02163783de50fc7c539a92f"
+  },
+  {
+    "name": "SquareTextAlignMiddleCenter",
+    "id": "square-text-align-middle-center",
+    "sha256": "8b7ca42765a1f58cd1b824ca9a032d198de37914c756f6bf67b6c6f91c56f938"
+  },
+  {
+    "name": "SquareTextAlignMiddleLeft",
+    "id": "square-text-align-middle-left",
+    "sha256": "fd6cbcf52a642989d6ef01a4f379bb35bd648df145798ee535befa03ccb99046"
+  },
+  {
+    "name": "SquareTextAlignMiddleRight",
+    "id": "square-text-align-middle-right",
+    "sha256": "c4cc5ce06bcf9ebb3bc0328676a286ed96d753094d8341f5ef5ce0c652f95bf3"
+  },
+  {
+    "name": "SquareTextAlignTopCenter",
+    "id": "square-text-align-top-center",
+    "sha256": "22b026d9e52e583f4604465ccb29d0f04114c7aea53b14ea02548ad35a01e179"
+  },
+  {
+    "name": "SquareTextAlignTopLeft",
+    "id": "square-text-align-top-left",
+    "sha256": "df1126d03c65b92a656ebc7bff05e692525ae3d0b8fb4ce044b0fbecbac54b92"
+  },
+  {
+    "name": "SquareTextAlignTopRight",
+    "id": "square-text-align-top-right",
+    "sha256": "fa7192d0b65c2e82dae9438df83e1c82a9fbc99acc963e21b745d60517e10a95"
+  },
+  {
     "name": "SquareUser",
     "id": "square-user",
     "sha256": "abdbdfaddb549cf0149db70bdd0864f0e81fd0ed9ec385f969622e0f6c542b2e"
@@ -10460,6 +10650,16 @@
     "sha256": "d0461131f5f5d65a36c594d74c14efa4c10206047f75a8f71a63057e8548d162"
   },
   {
+    "name": "StairsArrowDownLeft",
+    "id": "stairs-arrow-down-left",
+    "sha256": "3bb0fd78696c877f5edd194e85073061c63b44a9a0eb493534de207342bbdbcb"
+  },
+  {
+    "name": "StairsArrowUpRight",
+    "id": "stairs-arrow-up-right",
+    "sha256": "43fef401ce89d3b88dcef222006b4ee16ec863c5f288d6d67d352a8a4a2b3b35"
+  },
+  {
     "name": "Stamp",
     "id": "stamp",
     "sha256": "4cd5a7aeadd1fcb298a7551922bf820befbc8ef934fa6067039a0ff8795fea2b"
@@ -10503,6 +10703,11 @@
     "name": "Stars",
     "id": "stars",
     "sha256": "48c43a0bf7ee8b4100966a2b15365d3b136aa97e63e39287ec62bebc3ca11bc1"
+  },
+  {
+    "name": "SteeringWheel",
+    "id": "steering-wheel",
+    "sha256": "80355499378cbebc4ed01df685f8fe714572862c2b1a155b75f4d1557d9af692"
   },
   {
     "name": "StepBack",
@@ -10667,12 +10872,12 @@
   {
     "name": "Sunrise",
     "id": "sunrise",
-    "sha256": "181c79153c010a37e4c2081563bd43f1b681972577d5e299b0e70c494dd89ae7"
+    "sha256": "6aba40e4ea75746a612634b70d7d3bd5e546cc2dba702a0240c6711aa4e8aeaa"
   },
   {
     "name": "Sunset",
     "id": "sunset",
-    "sha256": "ddf24430ff0a78b8f6dd1f4b58e93db531e8a280e5763b1abd287782680928b4"
+    "sha256": "fa388a4b775d2e3b2a08a80777e83a6e7799de0086d1f43cad88b478cef00a4e"
   },
   {
     "name": "Superscript",
@@ -10782,7 +10987,7 @@
   {
     "name": "TabletSmartphone",
     "id": "tablet-smartphone",
-    "sha256": "2405da623bb1e44f229bf22f4f3effcf12d2a271d96f85562ebc42be81a938d4"
+    "sha256": "4b56f3c42839782388566d84cd1c3d7b5125251164e2c3f726b0f1ed7a02bde4"
   },
   {
     "name": "Tablets",
@@ -11180,6 +11385,11 @@
     "sha256": "b7b1c1bb32fafe6b3885f20151ae21130253b65356833ca45481db18e2e37921"
   },
   {
+    "name": "TrainHighSpeed",
+    "id": "train-high-speed",
+    "sha256": "b8e1dd1070a78e977b2d6f485b538d8f7bec9cab1a8295dc32181ebc5e8e800d"
+  },
+  {
     "name": "TrainTrack",
     "id": "train-track",
     "sha256": "6169ef088d01c829d67254a4ee47649a13b8e04ae2cd64f24919ca49c0ff25ef"
@@ -11203,6 +11413,11 @@
     "name": "Trash2",
     "id": "trash-2",
     "sha256": "6c98771561d1b083a8a4b7662fd5f3f16570193c8972acf22f0b27122ca1ba35"
+  },
+  {
+    "name": "TrashLeaf",
+    "id": "trash-leaf",
+    "sha256": "17c646cf559fb8351384fbbef36a9c77e3cd24eddf777888ea3da90a4c83a4b7"
   },
   {
     "name": "TrashOff",
@@ -11432,7 +11647,7 @@
   {
     "name": "UploadCloud",
     "id": "upload-cloud",
-    "sha256": "4e2da646815e7636ed90bcd001835ca057e908dd9a5b5046d4dac462e5c3ad11"
+    "sha256": "8ddaa7f8c469adfc54adc0ecba2a2e51b48dd5b0d1e73c0b8cf7134caf850ad1"
   },
   {
     "name": "User",
@@ -11722,12 +11937,12 @@
   {
     "name": "Vibrate",
     "id": "vibrate",
-    "sha256": "190ad6a379111abb799d38226bdf4da6371e65020909ebe1831775f54c62850f"
+    "sha256": "8c36845acb2eea417b620877dd8a8db623228b9ebf68bbebbf5a98b96bf26434"
   },
   {
     "name": "VibrateOff",
     "id": "vibrate-off",
-    "sha256": "48648cb3e2f3d3e49ac022dde4905de6921a71fa4df2fdc563f1fdc0e1f045eb"
+    "sha256": "6c6a33f9880cc264de129daca36ba3d2ab2a7f0126d4d9416e42164b92bdfc3c"
   },
   {
     "name": "Video",
@@ -11867,12 +12082,12 @@
   {
     "name": "WavesArrowDown",
     "id": "waves-arrow-down",
-    "sha256": "aeacec1a9faae14eeac37bf8401525c2b760cac4aee017c2915d5089604ac707"
+    "sha256": "486498895b43fd7d0f316b8c8ecb2827e4152b65c954bf8b6df81e2a31f9afd1"
   },
   {
     "name": "WavesArrowUp",
     "id": "waves-arrow-up",
-    "sha256": "fc6ac48fa6da95399e56c235c7c4bbc02941d657aa30333b2bb7b3a741994887"
+    "sha256": "b648c263bb0cf6ff42b20cb1775668af261b72cce8dbf32f734e7edf3886f5d5"
   },
   {
     "name": "WavesHorizontal",
@@ -11997,12 +12212,12 @@
   {
     "name": "WindArrowDown",
     "id": "wind-arrow-down",
-    "sha256": "dba16ba57b1b5c39a1c5e1f8cd59ce1fea4127f6cb9d31e19589e027b301f751"
+    "sha256": "12d465073b2feb2e855421f7d8004850d729d47d5609389dbe4b5d3c10d962c2"
   },
   {
     "name": "WindArrowUp",
     "id": "wind-arrow-up",
-    "sha256": "aae3cf3c0407f78a8689e095e61f798b9a26bb60db9b86569f7c1eb2f7b3ab91"
+    "sha256": "a485fe3d56bb1a8459a69fb6edbb3ccc9a1d47b0a9d8e316c99581233e16937e"
   },
   {
     "name": "Wine",
