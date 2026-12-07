@@ -77,7 +77,7 @@ func run() error {
 	if *local {
 		modDir = repoDir
 		modLabel = "local checkout"
-		localIconify = filepath.Join(dir, "iconify-bin")
+		localIconify = filepath.Join(dir, "iconify-bin.exe")
 		if _, err = commandIn(repoDir, "build", "-o", localIconify, "./cmd/iconify"); err != nil {
 			return err
 		}
