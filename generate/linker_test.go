@@ -84,7 +84,7 @@ import ("github.com/egoist/mygo"; "github.com/egoist/mygo/ui"; "iconprobe/glyphs
 func main() {
 	mygo.App.WhenReady(func() {
 		w := mygo.NewWindow(mygo.WindowOptions{Title: "Icon probe", Width: 100, Height: 100,
-			Content: ui.View(func(c *ui.Context) { ui.Icon(c, glyphs.Glyph0000()) })})
+			Content: ui.View(func() { ui.Icon(glyphs.Glyph0000()) })})
 		w.Show()
 	})
 	if err := mygo.App.Run(); err != nil { panic(err) }

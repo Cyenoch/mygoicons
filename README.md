@@ -10,24 +10,25 @@ Typed [Iconify](https://iconify.design) collections for [MyGo](https://github.co
 go get github.com/Cyenoch/mygoicons@v0.4.0
 ```
 
-Requires Go 1.27.3 or later. MyGo v0.11.1 is the minimum supported version; CI also checks the latest stable release.
+Requires Go 1.27.3 or later. MyGo v1.0.0-beta.2 is the minimum supported version; CI also checks the latest stable release.
 
-The MyGo requirement in `go.mod` is a [minimum version](https://go.dev/ref/mod#go-mod-file-require), not an exact version pin or a bounded range. Applications can select a newer MyGo release. CI checks the declared minimum and latest stable, not every intervening version; newer releases can still introduce breaking changes while MyGo is at v0.
+The MyGo requirement in `go.mod` is a [minimum version](https://go.dev/ref/mod#go-mod-file-require), not an exact version pin or a bounded range. Applications can select a newer MyGo release. CI checks the declared minimum and latest stable, not every intervening version; newer releases can still introduce breaking changes while MyGo 1.0 is in beta.
 
 ## Use icons
 
 ```go
 import (
+    s "github.com/egoist/mygo/style"
     "github.com/egoist/mygo/ui"
     "github.com/Cyenoch/mygoicons/lucide"
     "github.com/Cyenoch/mygoicons/twemoji"
 )
 
-func toolbar(c *ui.Context) {
-    ui.Row(c).Gap(8).Children(func() {
-        ui.Icon(c, lucide.Search()).Size(16, 16)
-        ui.Icon(c, lucide.ArrowRight()).Size(16, 16)
-        ui.Image(c, twemoji.GrinningFace()).Size(24, 24)
+func toolbar() {
+    ui.Row().Style(s.Gap(8)).Children(func() {
+        ui.Icon(lucide.Search()).Style(s.Width(16), s.Height(16))
+        ui.Icon(lucide.ArrowRight()).Style(s.Width(16), s.Height(16))
+        ui.Image(twemoji.GrinningFace()).Style(s.Width(24), s.Height(24))
     })
 }
 ```
@@ -66,7 +67,7 @@ for _, icon := range set.Icons {
     if icon.AliasOf != "" {
         continue // the same drawing under an older name
     }
-    ui.Icon(c, icon.SVG()).Size(20, 20).Label(icon.ID)
+    ui.Icon(icon.SVG()).Style(s.Width(20), s.Height(20)).Label(icon.ID)
 }
 ```
 
@@ -125,8 +126,8 @@ Import your own module path and use the generated functions:
 import "example.com/yourapp/internal/mingcute"
 
 // Inside a MyGo view:
-ui.Icon(c, mingcute.SearchLine()).Size(24, 24).Label("Search")
-ui.Icon(c, mingcute.Home1Line()).Size(24, 24).Label("Home")
+ui.Icon(mingcute.SearchLine()).Style(s.Width(24), s.Height(24)).Label("Search")
+ui.Icon(mingcute.Home1Line()).Style(s.Width(24), s.Height(24)).Label("Home")
 ```
 
 Replace `example.com/yourapp` with your module name. Use `iconify add mingcute -check` for an offline check. A later `add` keeps the saved selection; `-icons all` returns to the whole collection. To update, specify the new version explicitly. `-out path` changes the package directory; names with hyphens use a Go package name with the hyphens removed. Browse original IDs at [Iconify's MingCute directory](https://icon-sets.iconify.design/mingcute/); `-line` and `-fill` are part of those IDs. MingCute 1.2.8 generates 3,364 accessors.

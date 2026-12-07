@@ -28,16 +28,16 @@ func TestBrowserInteractions(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if b.built > 50 || len(b.results) < 2000 {
-		t.Fatalf("virtualization: built %d of %d", b.built, len(b.results))
+	if b.built > 50 || len(b.results.Peek()) < 2000 {
+		t.Fatalf("virtualization: built %d of %d", b.built, len(b.results.Peek()))
 	}
 	click("Search icons")
 	tester.Type("Search")
-	if len(b.results) == 0 || len(b.results) > 30 {
-		t.Fatalf("search result count %d", len(b.results))
+	if len(b.results.Peek()) == 0 || len(b.results.Peek()) > 30 {
+		t.Fatalf("search result count %d", len(b.results.Peek()))
 	}
 	click("Copy accessor")
-	if !strings.Contains(tester.Clipboard(), "lucide.") || !strings.Contains(b.status, "Copied") {
+	if !strings.Contains(tester.Clipboard(), "lucide.") || !strings.Contains(b.status.Peek(), "Copied") {
 		t.Fatal("copy accessor failed", tester.Clipboard())
 	}
 	e, _ := b.current()
@@ -47,44 +47,53 @@ func TestBrowserInteractions(t *testing.T) {
 		t.Fatalf("subset copy %q", tester.Clipboard())
 	}
 	click("Copy complete Go app")
-	if !strings.Contains(tester.Clipboard(), "ui.Icon(c,") || !strings.Contains(tester.Clipboard(), "func main()") {
+	if !strings.Contains(tester.Clipboard(), "ui.Icon(") || !strings.Contains(tester.Clipboard(), "func main()") {
 		t.Fatal("usage not a complete app")
 	}
 	click("Collection twemoji")
-	b.query = "grinning-face"
+	b.query.Set("grinning-face")
 	tester.Frame()
-	if len(b.results) == 0 {
+	if len(b.results.Peek()) == 0 {
 		t.Fatal("Iconify ID search failed")
 	}
 	click("Copy complete Go app")
-	if !strings.Contains(tester.Clipboard(), "ui.Image(c,") {
+	if !strings.Contains(tester.Clipboard(), "ui.Image(") {
 		t.Fatal("emoji usage should retain color")
 	}
 	click("Dark preview background")
-	if !b.dark {
+	if !b.dark.Peek() {
 		t.Fatal("dark toggle did not update")
 	}
-	b.query = "zzzz-no-such-icon"
+	b.query.Set("zzzz-no-such-icon")
 	tester.Frame()
 	if !tester.HasText("Select an icon to preview") {
 		t.Fatal("empty state missing")
 	}
-	b.query = ""
+	beforeBuilt := b.built
+	b.query.Set("")
 	tester.Frame()
-	if b.built > 50 {
-		t.Fatalf("built %d rows", b.built)
+	if b.built-beforeBuilt > 50 {
+		t.Fatalf("built %d rows", b.built-beforeBuilt)
 	}
-	// A row takes the click on every MyGo version; the list's own area
-	// belongs to its rows from v0.9.
-	first := collections[b.set].Icons[b.results[0]]
+	items := b.results.Peek()
+	first := collections[b.set.Peek()].Icons[items[0].index]
 	click(first.Name + " · " + first.ID)
 	tester.Key(0, ui.KeyEnd)
-	if b.selected != len(b.results)-1 {
-		t.Fatalf("keyboard End: %d", b.selected)
+	if b.selected.Peek() != items[len(items)-1].key {
+		t.Fatalf("keyboard End: %q, want %q", b.selected.Peek(), items[len(items)-1].key)
 	}
 	tester.Key(0, ui.KeyHome)
-	if b.selected != 0 {
-		t.Fatal("keyboard Home failed")
+	if b.selected.Peek() != items[0].key {
+		t.Fatalf("keyboard Home failed: %q, want %q", b.selected.Peek(), items[0].key)
+	}
+	if u := tester.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked signal reads: %v", u)
+	}
+	if w := tester.OwnedWrites(); len(w) > 0 {
+		t.Fatalf("owned signal writes: %v", w)
+	}
+	if se := tester.StaticEffects(); len(se) > 0 {
+		t.Fatalf("static effects: %v", se)
 	}
 	if path := os.Getenv("MYGO_BROWSER_PREVIEW"); path != "" {
 		f, err := os.Create(path)

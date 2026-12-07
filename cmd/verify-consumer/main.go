@@ -143,7 +143,7 @@ func run() error {
 }
 func nativeMain(importPath, pkg string) string {
 	return fmt.Sprintf(`package main
-import("log";"github.com/egoist/mygo";"github.com/egoist/mygo/ui";%q)
-func main(){mygo.App.WhenReady(func(){w:=mygo.NewWindow(mygo.WindowOptions{Title:"Icon consumer",Width:320,Height:240,Content:ui.View(func(c *ui.Context){ui.Icon(c,%s.Search()).Size(24,24).Label("Search")})});w.Show()});if err:=mygo.App.Run();err!=nil{log.Fatal(err)}}
+import("log";"github.com/egoist/mygo";s "github.com/egoist/mygo/style";"github.com/egoist/mygo/ui";%q)
+func main(){mygo.App.WhenReady(func(){w:=mygo.NewWindow(mygo.WindowOptions{Title:"Icon consumer",Width:320,Height:240,Content:ui.View(func(){ui.Icon(%s.Search()).Style(s.Width(24),s.Height(24)).Label("Search")})});w.Show()});if err:=mygo.App.Run();err!=nil{log.Fatal(err)}}
 `, importPath, pkg)
 }

@@ -4,6 +4,7 @@ import (
 	"image/color"
 	"testing"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -40,9 +41,9 @@ func TestGradientClipAndNonsquareRotation(t *testing.T) {
 			if name == "palette" && (w != 20 || h != 10) || name == "rotated" && (w != 10 || h != 20) {
 				t.Fatalf("incorrect intrinsic size %vx%v", w, h)
 			}
-			tester := ui.NewTester(func(c *ui.Context) {
-				ui.Column(c).Fill().Background(ui.RGB(255, 255, 255)).Children(func() {
-					ui.Image(c, svg).Size(80, 80)
+			tester := ui.NewTester(func() {
+				ui.Column().Style(s.Width(s.Fill), s.Height(s.Fill), s.Background(s.RGB(255, 255, 255))).Children(func() {
+					ui.Image(svg).Style(s.Width(80), s.Height(80))
 				})
 			}, 80, 80)
 			img := tester.Image()
