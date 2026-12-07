@@ -96,6 +96,28 @@ jobs:
         run: |
           cp -R . "$RUNNER_TEMP/latest-mygo"
           cd "$RUNNER_TEMP/latest-mygo"
+          CUR=$(go list -m -f '{{.Version}}' github.com/egoist/mygo)
+          LATEST=$(go list -m -f '{{.Version}}' github.com/egoist/mygo@latest)
+          cmp=$(python3 -c '
+          import re, sys
+          def parse(v):
+              v = v.split("+", 1)[0].lstrip("v")
+              core, _, pre = v.partition("-")
+              nums = tuple(int(x) for x in core.split("."))
+              if not pre:
+                  return (nums, 1, ())
+              parts = tuple((0, int(p)) if re.fullmatch(r"0|[1-9][0-9]*", p) else (1, p) for p in pre.split("."))
+              return (nums, 0, parts)
+          a, b = parse(sys.argv[1]), parse(sys.argv[2])
+          print(-1 if a < b else (1 if a > b else 0))
+          ' "$LATEST" "$CUR")
+          if [ "$cmp" -lt 0 ]; then
+            echo "Skipping latest-mygo: stable @latest ($LATEST) < required ($CUR)"
+            exit 0
+          elif [ "$cmp" -eq 0 ]; then
+            echo "Skipping latest-mygo: stable @latest ($LATEST) == required ($CUR)"
+            exit 0
+          fi
           go get github.com/egoist/mygo@latest
           go list -m github.com/egoist/mygo
           go vet ./...

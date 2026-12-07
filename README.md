@@ -7,12 +7,16 @@
 Typed [Iconify](https://iconify.design) collections for [MyGo](https://github.com/egoist/mygo), with a generator for your own collections. Import a collection, pick a name with editor completion, and pass its `*ui.SVG` to MyGo.
 
 ```sh
+# Current main (MyGo v1.0.0-beta.2, before the next release tag):
+go get github.com/Cyenoch/mygoicons@main
+
+# Latest tagged pre-1.0 release (MyGo v0.10.0 / v0.11.1):
 go get github.com/Cyenoch/mygoicons@v0.4.0
 ```
 
-Requires Go 1.27.3 or later. MyGo v1.0.0-beta.2 is the minimum supported version; CI also checks the latest stable release.
+Requires Go 1.27.3 or later. MyGo v1.0.0-beta.2 is the minimum supported version on `main`; CI also checks the latest stable MyGo release whenever `@latest` is newer than the declared minimum.
 
-The MyGo requirement in `go.mod` is a [minimum version](https://go.dev/ref/mod#go-mod-file-require), not an exact version pin or a bounded range. Applications can select a newer MyGo release. CI checks the declared minimum and latest stable, not every intervening version; newer releases can still introduce breaking changes while MyGo 1.0 is in beta.
+The MyGo requirement in `go.mod` is a [minimum version](https://go.dev/ref/mod#go-mod-file-require), not an exact version pin or a bounded range. Applications can select a newer MyGo release. CI checks the declared minimum and, once a newer stable release exists, the latest stable release—not every intervening version; newer pre-releases can still introduce breaking changes while MyGo 1.0 is in beta.
 
 ## Use icons
 
@@ -33,7 +37,7 @@ func toolbar() {
 }
 ```
 
-`ui.Icon` follows the text color. `ui.Image` keeps the artwork's colors. Name an icon-only control with `Label` for accessibility.
+`ui.Icon` follows the text color. `ui.Image` keeps the artwork's colors. Name an icon-only control with `Label` for accessibility. The snippet above uses MyGo 1.0 retained UI (`main`); on `v0.4.0` with MyGo v0.x, pass `c *ui.Context` (`ui.Row(c)` and `ui.Icon(c, ...).Size(16, 16)`).
 
 Each function returns a shared SVG, parsed once on first use. Element size and color remain independent at each use. Treat returned SVGs as immutable.
 
@@ -78,7 +82,11 @@ Calling `catalog.Lucide()` keeps all of Lucide in the executable, and only Lucid
 ## Find and preview icons
 
 ```sh
+# Latest tagged pre-1.0 browser (MyGo v0.10.0):
 go run github.com/Cyenoch/mygoicons/examples/native@v0.4.0
+
+# Or from a checkout of main (MyGo v1.0.0-beta.2):
+go run ./examples/native
 ```
 
 The native browser switches between collections, searches Go names and original Iconify IDs, adjusts size and preview background, and copies an accessor or a complete Go application. Check multiple icons and use **Copy -icons list** for a generator selection. Each collection shows its pinned version and license. Arrow keys, Home/End and Tab support keyboard operation; checkboxes toggle with Space. Empty searches and copy actions provide feedback.

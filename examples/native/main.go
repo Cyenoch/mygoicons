@@ -2,9 +2,11 @@
 package main
 
 import (
+	"container/list"
 	"flag"
 	"fmt"
 	"log"
+	"math"
 	"os"
 	"slices"
 	"strings"
@@ -18,6 +20,11 @@ import (
 type entry = catalog.Icon
 
 var collections = catalog.All()
+
+const (
+	maxRasterEntries = 96
+	maxRasterBytes   = 4 << 20
+)
 
 type resultItem struct {
 	key   string
@@ -34,6 +41,82 @@ type selectedIcon struct {
 type filterKey struct {
 	set   int
 	query string
+}
+
+type rasterKey struct {
+	svg *ui.SVG
+	w   int
+	h   int
+}
+
+type rasterEntry struct {
+	key   rasterKey
+	bmp   *ui.Bitmap
+	bytes int
+}
+
+// rasterCache bounds colored SVG bitmaps in the browser because MyGo's
+// built-in SVG picture cache currently retains every rendered size.
+type rasterCache struct {
+	maxEntries int
+	maxBytes   int
+	totalBytes int
+	order      *list.List
+	items      map[rasterKey]*list.Element
+}
+
+func newRasterCache(maxEntries, maxBytes int) *rasterCache {
+	return &rasterCache{
+		maxEntries: maxEntries,
+		maxBytes:   maxBytes,
+		order:      list.New(),
+		items:      make(map[rasterKey]*list.Element),
+	}
+}
+
+func fitPixelSize(svg *ui.SVG, px int) (int, int) {
+	sw, sh := svg.Size()
+	if sw <= 0 || sh <= 0 || sw == sh {
+		return px, px
+	}
+	if sw > sh {
+		return px, max(1, int(math.Round(float64(px)*float64(sh)/float64(sw))))
+	}
+	return max(1, int(math.Round(float64(px)*float64(sw)/float64(sh)))), px
+}
+
+func (c *rasterCache) get(svg *ui.SVG, px int) *ui.Bitmap {
+	if svg == nil || px <= 0 {
+		return nil
+	}
+	w, h := fitPixelSize(svg, px)
+	key := rasterKey{svg: svg, w: w, h: h}
+	if el, ok := c.items[key]; ok {
+		c.order.MoveToFront(el)
+		return el.Value.(*rasterEntry).bmp
+	}
+	rgba := svg.Image(w, h, nil)
+	bmp := ui.NewBitmap(rgba)
+	size := len(rgba.Pix)
+	for c.order.Len() > 0 && (c.order.Len() >= c.maxEntries || c.totalBytes+size > c.maxBytes) {
+		back := c.order.Back()
+		evicted := c.order.Remove(back).(*rasterEntry)
+		delete(c.items, evicted.key)
+		c.totalBytes -= evicted.bytes
+	}
+	entry := &rasterEntry{key: key, bmp: bmp, bytes: size}
+	c.items[key] = c.order.PushFront(entry)
+	c.totalBytes += size
+	return bmp
+}
+
+func (c *rasterCache) clear() {
+	if c.order.Len() == 0 {
+		return
+	}
+	c.order.Init()
+	clear(c.items)
+	c.totalBytes = 0
 }
 
 var (
@@ -54,11 +137,13 @@ type browser struct {
 	query    *ui.Signal[string]
 	results  *ui.Memo[[]resultItem]
 	selected *ui.Signal[string]
+	cur      *ui.Memo[selectedIcon]
 	chosen   *ui.Set[string]
 	size     *ui.Signal[float64]
 	dark     *ui.Signal[bool]
 	status   *ui.Signal[string]
 	list     *ui.ListElement[resultItem, string]
+	rasters  *rasterCache
 	built    int
 }
 
@@ -71,6 +156,7 @@ func newBrowser() *browser {
 		size:     ui.NewSignal(48.0),
 		dark:     ui.NewSignal(false),
 		status:   ui.NewSignal(""),
+		rasters:  newRasterCache(maxRasterEntries, maxRasterBytes),
 	}
 	b.results = ui.NewMemoFunc(func() []resultItem {
 		setIdx := b.set.Get()
@@ -88,6 +174,18 @@ func newBrowser() *browser {
 		}
 		return out
 	}, slices.Equal)
+	b.cur = ui.NewMemo(func() selectedIcon {
+		key := b.selected.Get()
+		if key == "" {
+			return selectedIcon{}
+		}
+		for _, item := range b.results.Get() {
+			if item.key == key {
+				return selectedIcon{ok: true, set: item.set, idx: item.index}
+			}
+		}
+		return selectedIcon{}
+	})
 	if items := b.results.Peek(); len(items) > 0 {
 		b.selected.Set(items[0].key)
 	}
@@ -95,16 +193,11 @@ func newBrowser() *browser {
 }
 
 func (b *browser) current() (entry, bool) {
-	key := b.selected.Peek()
-	if key == "" {
+	it := b.cur.Peek()
+	if !it.ok {
 		return entry{}, false
 	}
-	for _, item := range b.results.Peek() {
-		if item.key == key {
-			return collections[item.set].Icons[item.index], true
-		}
-	}
-	return entry{}, false
+	return collections[it.set].Icons[it.idx], true
 }
 
 func (b *browser) copy(c *ui.Context, text, description string) {
@@ -155,9 +248,10 @@ func main() {
 `, set.Prefix, widget, set.Prefix, e.Name, size, size, e.ID)
 }
 
-func showIcon(set catalog.Collection, e entry, size float32) {
+func (b *browser) showRowIcon(set catalog.Collection, e entry, size float32) {
 	if set.Colored {
-		ui.Image(e.SVG()).Style(s.Width(size), s.Height(size)).Label(e.ID)
+		bmp := b.rasters.get(e.SVG(), int(math.Round(float64(size)))*2)
+		ui.Image(bmp).Style(s.Width(size), s.Height(size)).Label(e.ID)
 	} else {
 		ui.Icon(e.SVG()).Style(s.Width(size), s.Height(size)).Label(e.ID)
 	}
@@ -172,7 +266,10 @@ func (b *browser) view() {
 
 	ui.Watch(func() filterKey {
 		return filterKey{set: b.set.Get(), query: b.query.Get()}
-	}, func(_, _ filterKey) {
+	}, func(cur, prev filterKey) {
+		if cur.set != prev.set {
+			b.rasters.clear()
+		}
 		items := b.results.Peek()
 		if len(items) > 0 {
 			b.selected.Set(items[0].key)
@@ -182,19 +279,6 @@ func (b *browser) view() {
 		if b.list != nil {
 			b.list.ScrollTo(0, s.Start)
 		}
-	})
-
-	cur := ui.NewMemo(func() selectedIcon {
-		key := b.selected.Get()
-		if key == "" {
-			return selectedIcon{}
-		}
-		for _, item := range b.results.Get() {
-			if item.key == key {
-				return selectedIcon{ok: true, set: item.set, idx: item.index}
-			}
-		}
-		return selectedIcon{}
 	})
 
 	ui.Column().Style(pageStyle).Children(func() {
@@ -249,7 +333,7 @@ func (b *browser) view() {
 							ui.Checkbox(chosen, "").Label("Include " + e.ID).OnChange(func() {
 								b.chosen.Set(key, chosen.Peek())
 							})
-							showIcon(set, e, 28)
+							b.showRowIcon(set, e, 28)
 							ui.Column().Style(s.Gap(4)).Children(func() {
 								ui.Text(e.Name).Style(s.FontSize(14))
 								ui.Text(e.ID).Style(s.FontSize(12))
@@ -263,21 +347,19 @@ func (b *browser) view() {
 				})
 			})
 			ui.Column().Style(detailStyle).Children(func() {
-				ui.Show(func() bool { return cur.Get().ok }, func() {
+				ui.Show(func() bool { return b.cur.Get().ok }, func() {
 					ui.Text(func() string {
-						it := cur.Get()
-						if !it.ok {
-							return ""
+						if it := b.cur.Get(); it.ok {
+							return collections[it.set].Icons[it.idx].Name
 						}
-						return collections[it.set].Icons[it.idx].Name
+						return ""
 					}).Style(s.FontSize(18))
 					ui.Text(func() string {
-						it := cur.Get()
-						if !it.ok {
-							return ""
+						if it := b.cur.Get(); it.ok {
+							set := collections[it.set]
+							return set.Prefix + ":" + set.Icons[it.idx].ID
 						}
-						set := collections[it.set]
-						return set.Prefix + ":" + set.Icons[it.idx].ID
+						return ""
 					}).Style(s.FontSize(14))
 					ui.Column().Style(stageStyle, s.Dynamic(func() s.Attr {
 						if b.dark.Get() {
@@ -285,7 +367,7 @@ func (b *browser) view() {
 						}
 						return previewLight
 					})).Children(func() {
-						ui.DynamicOn(cur.Get, func(it selectedIcon) {
+						ui.DynamicOn(b.cur.Get, func(it selectedIcon) {
 							if !it.ok {
 								return
 							}
@@ -293,7 +375,9 @@ func (b *browser) view() {
 							e := set.Icons[it.idx]
 							sz := func() s.Length { return s.Px(float32(b.size.Get())) }
 							if set.Colored {
-								ui.Image(e.SVG()).Style(s.Width(sz), s.Height(sz)).Label(e.ID)
+								ui.Image(func() ui.ImageSource {
+									return b.rasters.get(e.SVG(), int(math.Round(b.size.Get()))*2)
+								}).Style(s.Width(sz), s.Height(sz)).Label(e.ID)
 							} else {
 								ui.Icon(e.SVG()).Style(s.Width(sz), s.Height(sz)).Label(e.ID)
 							}
@@ -303,28 +387,23 @@ func (b *browser) view() {
 					ui.StepSlider(b.size, 16, 128, 1).Label("Icon size")
 					ui.Checkbox(b.dark, "Dark preview background")
 					ui.Text(func() string {
-						it := cur.Get()
-						if !it.ok {
-							return ""
+						if it := b.cur.Get(); it.ok {
+							set := collections[it.set]
+							return set.Prefix + "." + set.Icons[it.idx].Name + "()"
 						}
-						set := collections[it.set]
-						return set.Prefix + "." + set.Icons[it.idx].Name + "()"
+						return ""
 					}).Style(s.FontSize(14))
 					ui.Button("Copy accessor").OnClick(func() {
-						it := cur.Peek()
-						if !it.ok {
-							return
+						if it := b.cur.Peek(); it.ok {
+							set := collections[it.set]
+							b.copy(c, set.Prefix+"."+set.Icons[it.idx].Name+"()", "accessor")
 						}
-						set := collections[it.set]
-						b.copy(c, set.Prefix+"."+set.Icons[it.idx].Name+"()", "accessor")
 					})
 					ui.Button("Copy complete Go app").OnClick(func() {
-						it := cur.Peek()
-						if !it.ok {
-							return
+						if it := b.cur.Peek(); it.ok {
+							set := collections[it.set]
+							b.copy(c, usage(set, set.Icons[it.idx], int(b.size.Peek())), "complete Go app")
 						}
-						set := collections[it.set]
-						b.copy(c, usage(set, set.Icons[it.idx], int(b.size.Peek())), "complete Go app")
 					})
 					ui.Text("Lucide uses ui.Icon for text color. Twemoji uses ui.Image for original colors.").Style(s.FontSize(14))
 				}, func() {

@@ -108,3 +108,48 @@ func TestBrowserInteractions(t *testing.T) {
 		}
 	}
 }
+
+func TestTwemojiRasterCacheBounded(t *testing.T) {
+	b := newBrowser()
+	tester := ui.NewTester(b.view, 1060, 760)
+	if err := tester.Click("Collection twemoji"); err != nil {
+		t.Fatal(err)
+	}
+	items := b.results.Peek()
+	if len(items) < 100 {
+		t.Fatalf("expected at least 100 twemoji icons, got %d", len(items))
+	}
+	for i := range 100 {
+		b.selected.Set(items[i].key)
+		b.list.ScrollTo(i, 0)
+		tester.Frame()
+		if b.rasters.order.Len() > maxRasterEntries || b.rasters.totalBytes > maxRasterBytes {
+			t.Fatalf("raster cache exceeded bounds during scroll: entries=%d bytes=%d", b.rasters.order.Len(), b.rasters.totalBytes)
+		}
+	}
+	for sz := 112; sz <= 128; sz++ {
+		b.size.Set(float64(sz))
+		tester.Frame()
+		if b.rasters.order.Len() > maxRasterEntries || b.rasters.totalBytes > maxRasterBytes {
+			t.Fatalf("raster cache exceeded bounds at size %d: entries=%d bytes=%d", sz, b.rasters.order.Len(), b.rasters.totalBytes)
+		}
+	}
+	if err := tester.Click("Collection lucide"); err != nil {
+		t.Fatal(err)
+	}
+	for range 64 {
+		tester.Frame()
+	}
+	if b.rasters.order.Len() != 0 || b.rasters.totalBytes != 0 {
+		t.Fatalf("expected twemoji raster cache cleared after switching to lucide, got entries=%d bytes=%d", b.rasters.order.Len(), b.rasters.totalBytes)
+	}
+	if u := tester.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked signal reads: %v", u)
+	}
+	if w := tester.OwnedWrites(); len(w) > 0 {
+		t.Fatalf("owned signal writes: %v", w)
+	}
+	if se := tester.StaticEffects(); len(se) > 0 {
+		t.Fatalf("static effects: %v", se)
+	}
+}
