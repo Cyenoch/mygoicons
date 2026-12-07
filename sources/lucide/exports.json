@@ -312,7 +312,7 @@
   {
     "name": "AppWindow",
     "id": "app-window",
-    "sha256": "f74f80f392cdc45169b849739fdadcf6c4df548e56721e4acc0e92426228fc03"
+    "sha256": "ab988abdb08cc4f329c9ada294705ae2e4b8df1c6cc19e8b63717c8720b6a33c"
   },
   {
     "name": "AppWindowMac",
@@ -330,14 +330,24 @@
     "sha256": "89c921f1146f3c0c536d0a3c461ec8efea3ae67b6add5f5e8925957852217fb2"
   },
   {
+    "name": "AppWindowMacX",
+    "id": "app-window-mac-x",
+    "sha256": "3d3f52a7ce140c26dd1bc706a96d0019350affb06dad99ecea64fd5b1ad982e5"
+  },
+  {
     "name": "AppWindowMinus",
     "id": "app-window-minus",
-    "sha256": "ac193ba9250880857ea3cbd30151ac74e08d5c4ab46583683e6ef28e2278a9a6"
+    "sha256": "c88f0558267d86283c1123ec01dbc9a15af3b85937a634ac14039381a8b52335"
   },
   {
     "name": "AppWindowPlus",
     "id": "app-window-plus",
     "sha256": "6e8f37d2df9a6030e4cdfbdf50e385c984336895e8288cab66c58cfae38ff160"
+  },
+  {
+    "name": "AppWindowX",
+    "id": "app-window-x",
+    "sha256": "6dd947df1a8e35e176190203617c8bac4713587baca728703348bedcb6f960df"
   },
   {
     "name": "Apple",
@@ -1085,9 +1095,19 @@
     "sha256": "3419818c879574a275f6724b9e2b8ef901e3b0d80c2e79022e283cf83c5dd8cd"
   },
   {
+    "name": "Baseball",
+    "id": "baseball",
+    "sha256": "86dc37297cd0db2baf04f2dfd5191c38fd634af98c0408427a406fabae0131ca"
+  },
+  {
     "name": "Baseline",
     "id": "baseline",
     "sha256": "a355b98fcc27f4de9f2b891c24f0b0d7bdbae28a3a14ec93e01e3bf09dc0eba6"
+  },
+  {
+    "name": "Basketball",
+    "id": "basketball",
+    "sha256": "6bdbe05b1d9187553d3d4e6d51668477c4ac0f2aeec94af8912b42fc642dcd0a"
   },
   {
     "name": "Bath",
@@ -1133,6 +1153,11 @@
     "name": "BatteryWarning",
     "id": "battery-warning",
     "sha256": "08cfd8903a9ed20e706a3b5875f7c1cb758f493d8547a17c0a82726875c474ae"
+  },
+  {
+    "name": "BeachBall",
+    "id": "beach-ball",
+    "sha256": "d61fe396bff61a9c368d6c5d155fce447ba39eb59d59cbec00bdadeb2c07b8e7"
   },
   {
     "name": "Beaker",
@@ -1595,6 +1620,11 @@
     "sha256": "495570d4c714e23e7fe643574d323beb145264a66f659cfb0fa0a3f32dc42af2"
   },
   {
+    "name": "Bowling",
+    "id": "bowling",
+    "sha256": "b1194c1a969c2422b27e30d1d73740a6ecf65d46c08bee4cce94ec3b0ba74f18"
+  },
+  {
     "name": "Box",
     "id": "box",
     "sha256": "b386ba6c2d0a68bb8073f3d7627c5f03be47b0a14d78319cf5a2319424173dec"
@@ -1752,7 +1782,17 @@
   {
     "name": "BugPlay",
     "id": "bug-play",
-    "sha256": "9faef3a2a0b631b93344dcfed5353b6a4e3c3a31b5ee1d65422500f12b816cbd"
+    "sha256": "b4e01fac811fe1fd65425637e140185e1964dd8eb1cdf9747f8082e92586dff0"
+  },
+  {
+    "name": "BugStop",
+    "id": "bug-stop",
+    "sha256": "4be5adb68920d7676ab3eb03f09c21e5dd4d6eb9cc660dcd19e7973852e9b039"
+  },
+  {
+    "name": "BugX",
+    "id": "bug-x",
+    "sha256": "894dd4549550d3e6763917b720f970836a895bce6411ed878c5ff949230c5435"
   },
   {
     "name": "Building",
@@ -2900,6 +2940,11 @@
     "sha256": "770becf78a882ee0e3472448b8589b389522d4dd318d28e94e38af81861b48cc"
   },
   {
+    "name": "CircleList",
+    "id": "circle-list",
+    "sha256": "df06d8cb363ba5ef33d4f39ab134fe4fa4690f0bc435c28451ed4c8c76fd1c0d"
+  },
+  {
     "name": "CircleMinus",
     "id": "circle-minus",
     "sha256": "3df14027e936778a55af2bbe4c0beff4eb7b5c6bc2007a81cb177d710943b96b"
@@ -3858,6 +3903,11 @@
     "name": "DiscAlbum",
     "id": "disc-album",
     "sha256": "4c931c268b495609ce01f907a3d9a808b4ce33ea76b4d40b644db45d728e176b"
+  },
+  {
+    "name": "DisplayPort",
+    "id": "display-port",
+    "sha256": "041e51261918095c471d1e5c63d3e979c4b43f0b932e9140fe69c37c891976b4"
   },
   {
     "name": "Divide",
@@ -5060,6 +5110,16 @@
     "sha256": "46ba62434be2d665b128156b0074bee1c46b8e717fb3db1305bb6629612fd894"
   },
   {
+    "name": "Football",
+    "id": "football",
+    "sha256": "4d79868737726756719940b56f3868f3bd954d4f3a84d7a780588aed3679c838"
+  },
+  {
+    "name": "FootballHelmet",
+    "id": "football-helmet",
+    "sha256": "ff800d2441bee22a73a40f272ef272a203fd143b816f14cac97aa195fefe12c0"
+  },
+  {
     "name": "Footprints",
     "id": "footprints",
     "sha256": "18d63c7738a7b9b2a6cd332fee71583ef07a1955a43632a92aa905e0ca21ceef"
@@ -5420,6 +5480,11 @@
     "sha256": "e18d82fc1ee162c9022b76135619fb0d66467959b88ee773eebfe89daa590085"
   },
   {
+    "name": "GolfBall",
+    "id": "golf-ball",
+    "sha256": "e5419e3db0541c2ea741009dd9fd07545be171d307f8440dd3e1f515b891cf6a"
+  },
+  {
     "name": "Grab",
     "id": "grab",
     "sha256": "3b7cf62df99c07db45ba668733b8430e88f0666e2db0b2351ee344e87ed05031"
@@ -5518,6 +5583,21 @@
     "name": "Grid3x3Off",
     "id": "grid-3x3-off",
     "sha256": "89069f85bec36dd070f675640093f425bd06d4231f393b474e0668b441161739"
+  },
+  {
+    "name": "GridLines",
+    "id": "grid-lines",
+    "sha256": "41fa4e314421ca0ce590ea86c2395cff6b47946cf348b5b71c953e8025426579"
+  },
+  {
+    "name": "GridLinesHorizontal",
+    "id": "grid-lines-horizontal",
+    "sha256": "0d466fb92958e88ce5415897b708ab54b8ef1d803aaaf8d300c9e01a4d641f89"
+  },
+  {
+    "name": "GridLinesVertical",
+    "id": "grid-lines-vertical",
+    "sha256": "04844780c6c9419a77e8b1b896a6ffff0ce5cf96fedfff793b8e91f7505df9cd"
   },
   {
     "name": "Grip",
@@ -5628,6 +5708,11 @@
     "name": "HandleBottomRight",
     "id": "handle-bottom-right",
     "sha256": "5e8466165777033d75c27b0eb0ca6e6bbe4219bb4a6a44a7e98c7ad0aad8ebab"
+  },
+  {
+    "name": "HandsFolded",
+    "id": "hands-folded",
+    "sha256": "6ed9870d40fa2db8f8dd6a5ca916e05798468d3262880b77cf55860568c920bc"
   },
   {
     "name": "Handshake",
@@ -5895,6 +5980,11 @@
     "sha256": "bbc67aac30d843456b897c244b508ca0b35d6054931b9f3915d3cd5fd3c5f401"
   },
   {
+    "name": "HousePlusCenter",
+    "id": "house-plus-center",
+    "sha256": "96a62b56120668939c26a953f374d7959e033c71b536fb04e3e2d3353f6d5d10"
+  },
+  {
     "name": "HouseWifi",
     "id": "house-wifi",
     "sha256": "54a3121decf0d44ead4677d901896cf643f154d21a230403fb2d0a8d28742d4f"
@@ -5933,6 +6023,11 @@
     "name": "IceCreamCone",
     "id": "ice-cream-cone",
     "sha256": "ce742a3a4e9ab19f5a94489b13fd6832e8454002c310fdee556e95cb56649d34"
+  },
+  {
+    "name": "IceSkate",
+    "id": "ice-skate",
+    "sha256": "4ecd0dba95f812d847a1b55c86e4e25ad03773141d725e3095377cac6d8afda9"
   },
   {
     "name": "Image",
@@ -6587,7 +6682,7 @@
   {
     "name": "Link",
     "id": "link",
-    "sha256": "32d34c98f22de94fbd34a41504ba979305cae270886948bc2c5885705aceb227"
+    "sha256": "32afbc4f9c8f4543df0423bd6d36d986f830ca1df128a17aaf462275f7ef2e35"
   },
   {
     "name": "Link2",
@@ -6598,6 +6693,36 @@
     "name": "Link2Off",
     "id": "link-2-off",
     "sha256": "10066d4a6e32ec14a338a2d273f992a862cb84a02eced839319c7f3147b7ab5c"
+  },
+  {
+    "name": "LinkBroken",
+    "id": "link-broken",
+    "sha256": "a64dfda340ba1ea5a2bb4dbfe5e5fb0970e5fb8b0b91516abb184c10af18defe"
+  },
+  {
+    "name": "LinkHorizontal",
+    "id": "link-horizontal",
+    "sha256": "55cffc329cad7eabb5d4bb047bf2910ffbb6bebb627d1a46906ae4655fe95557"
+  },
+  {
+    "name": "LinkHorizontalBroken",
+    "id": "link-horizontal-broken",
+    "sha256": "7e01b04d713b50dd6182e0a428843cc32f9204658f8feba750f39a4d84205396"
+  },
+  {
+    "name": "LinkHorizontalOff",
+    "id": "link-horizontal-off",
+    "sha256": "10066d4a6e32ec14a338a2d273f992a862cb84a02eced839319c7f3147b7ab5c"
+  },
+  {
+    "name": "LinkInterlocked",
+    "id": "link-interlocked",
+    "sha256": "ca3214044a926ff226fe8802acb3af7159cdba28260097e4d587587d0a7afe38"
+  },
+  {
+    "name": "LinkOff",
+    "id": "link-off",
+    "sha256": "4e1870024ef426428e17c7c60f3e30fa3124f00a3aca45546de9e88b4f05f54a"
   },
   {
     "name": "Linkedin",
@@ -7547,17 +7672,17 @@
   {
     "name": "MousePointer",
     "id": "mouse-pointer",
-    "sha256": "bd6e9c553b0062f54f8024ecb11fdd92ef86b68669e9a81f37479f019d1ec22b"
+    "sha256": "fd1a68c85ec7505fc8168776ebeaa9f901bdf4a50ba88816f67ead4caa000e55"
   },
   {
     "name": "MousePointer2",
     "id": "mouse-pointer-2",
-    "sha256": "90e1f4d284fde1b261786e659532af886401e2f29a91c320ddf9481c3e4616e3"
+    "sha256": "e300e193f48d54ad3644ab701d6a6a55d2e3ac233dfb0cc7126d5c1a9fd73e93"
   },
   {
     "name": "MousePointer2Off",
     "id": "mouse-pointer-2-off",
-    "sha256": "760b5a9ffb398a15faace3bc558334574a3d8e94a28101a48c408effe60b1315"
+    "sha256": "0d4c74117d3c79e0a0b38fc6b3ceea5280dd460105f8961dd26c76a7a5a8ae72"
   },
   {
     "name": "MousePointerBan",
@@ -7697,7 +7822,7 @@
   {
     "name": "Navigation",
     "id": "navigation",
-    "sha256": "fa53ee1362a7609bb956a6349d442e672dc84470c9365ca6451879a48723c4a4"
+    "sha256": "b1647dff019c479904fb1a9c354dc8dc95334a799098435007bc2aedb338e316"
   },
   {
     "name": "Navigation2",
@@ -7712,7 +7837,17 @@
   {
     "name": "NavigationOff",
     "id": "navigation-off",
-    "sha256": "201567dfe5e33fdf1cc803f2d8748418a796545b98640a46da21c82d35e3da46"
+    "sha256": "273c53a42fef0241f71978491aafe821ba7a29d0527abb1eb5a9e81ec33853d3"
+  },
+  {
+    "name": "NavigationVertical",
+    "id": "navigation-vertical",
+    "sha256": "295908cab6bf1d4921349ea0b9e8d487d1139e866b63408c20a4867d780f6162"
+  },
+  {
+    "name": "NavigationVerticalOff",
+    "id": "navigation-vertical-off",
+    "sha256": "bd0646611626f379c8b35c747057cd1edaf1a80bcd38942494ee949f1d3db8b1"
   },
   {
     "name": "NepaliRupee",
@@ -8250,9 +8385,79 @@
     "sha256": "402a0237b4824cbe9028a7d9133cee0508ae66e62daf5b58db6ffea493b01834"
   },
   {
+    "name": "Person",
+    "id": "person",
+    "sha256": "2ff031381cd7e93ea03bd5e7019010b1a3701616542559d7fac187615c9ae851"
+  },
+  {
+    "name": "PersonArmsSpread",
+    "id": "person-arms-spread",
+    "sha256": "df52099422bb4bd3cde52d266c9dc839179e3507d63ebb0f9f47bcf6ff624c8f"
+  },
+  {
+    "name": "PersonCycling",
+    "id": "person-cycling",
+    "sha256": "fea7eb1fbadcfce043b0669382c4fd3d79a7ab323d131c5bd7cb1f2ea128321c"
+  },
+  {
+    "name": "PersonEllipse",
+    "id": "person-ellipse",
+    "sha256": "c7b9bcabdff78d663281831fa5a31391bce9fbb0306cdc554b17f401330a522c"
+  },
+  {
+    "name": "PersonHeight",
+    "id": "person-height",
+    "sha256": "69a9d6411f2bcbbf37153444a28ab468369009f1cf527e436127980066388733"
+  },
+  {
+    "name": "PersonRunning",
+    "id": "person-running",
+    "sha256": "d88c6c55c4818c8961ae03dbf46d45806738e827f51eeabde883bdab8e230734"
+  },
+  {
+    "name": "PersonSitting",
+    "id": "person-sitting",
+    "sha256": "efbde43a1baf4a0fe1d36f7219eea760534b5f3968b0dd03b20a7019eee72419"
+  },
+  {
     "name": "PersonStanding",
     "id": "person-standing",
     "sha256": "948c2781b680ef7bd220d2fdcfbaa016957267beb85c694b14f58a552ea1bdc1"
+  },
+  {
+    "name": "PersonSwimming",
+    "id": "person-swimming",
+    "sha256": "c1fed23e59461a0f2fb14391ed94196652e7701c169e4ffa9ed54f73fa11b445"
+  },
+  {
+    "name": "PersonWalking",
+    "id": "person-walking",
+    "sha256": "e6bfaf701e146aee3faff5e60220a31c5c82d1f5b4b9733decfa28d5ff25d8a1"
+  },
+  {
+    "name": "PersonWalkingCane",
+    "id": "person-walking-cane",
+    "sha256": "8da585686da952394d6663589c2491b240b88e61b33b576c0f0ef1d7aefd07d7"
+  },
+  {
+    "name": "PersonWalkingStick",
+    "id": "person-walking-stick",
+    "sha256": "38fe036614d0356c5d5dffa9c1f7e4c726e54994071c9ec02767c8ca9c87bb94"
+  },
+  {
+    "name": "PersonWheelchair",
+    "id": "person-wheelchair",
+    "sha256": "17fc811aea428a6abbbc7ebdfd57e45ca9e5bfcedd7440e19091dbecc48468db"
+  },
+  {
+    "name": "PersonWheelchairMobility",
+    "id": "person-wheelchair-mobility",
+    "sha256": "4dfc5775e35bc3854ebe1c0dde30d0497348e326eddb70d7818d28a8ec09035f"
+  },
+  {
+    "name": "PersonsHoldingHands",
+    "id": "persons-holding-hands",
+    "sha256": "1c30f3e4e09e5337c40274f58262a23a8dd5bd3bc3a5ff392e8ff4281d31fcf6"
   },
   {
     "name": "Phi",
@@ -8770,6 +8975,11 @@
     "sha256": "e6832582a4b09131e013627b5df0c7a5d50e268ca2ab493ecd400c20bd2d5680"
   },
   {
+    "name": "RectangleVerticalArrowDown",
+    "id": "rectangle-vertical-arrow-down",
+    "sha256": "c19f85ab39a0f08683cfb9446d3c8798e28ba3ad61855847dabb0f9f21812de2"
+  },
+  {
     "name": "Recycle",
     "id": "recycle",
     "sha256": "7051452e51a00378e9448ccff63d8ae6d43ddb6521fbf214ff1aa33b0dc4b614"
@@ -9017,7 +9227,7 @@
   {
     "name": "RugbyBall",
     "id": "rugby-ball",
-    "sha256": "c165f360b3e0914549e36c1e62a4f64e5d7f706799a2d9356039d66341f8da84"
+    "sha256": "a054c2f7bf4ad30e693f81073a14f9c7aa3581f38d12237203ac61e524234f62"
   },
   {
     "name": "Ruler",
@@ -9280,6 +9490,11 @@
     "sha256": "33f9f902ba94830f85eff3ebc1dd7b4c8966f008f466ba26aae379a47bdc06b6"
   },
   {
+    "name": "SearchSparkles",
+    "id": "search-sparkles",
+    "sha256": "836c762fc77b99a1f9416dee40158f27d04580f55c4b26c9d2deba398814d663"
+  },
+  {
     "name": "SearchX",
     "id": "search-x",
     "sha256": "f6669ae85bb9b28935a5cd9a16f87871e7ac074adcb3b09600039134176eefbf"
@@ -9292,17 +9507,17 @@
   {
     "name": "Send",
     "id": "send",
-    "sha256": "00a15a2195df5d852e4114920bf0b5bbe9b86e39d08696181be577e1e0788882"
+    "sha256": "cf1d77a48f825f7fecf0c8561f17af8ec4dd8e617287c9c2f71dfe091e58894c"
   },
   {
     "name": "SendHorizonal",
     "id": "send-horizonal",
-    "sha256": "6cead27615701a946eb75e03194e6ab59a7f89fabd6b269c1f4d9039d09a0f9f"
+    "sha256": "358238581f0049cdc74d9eec03bc67671dfa85dc9546ff2d21339d010a8c5fcd"
   },
   {
     "name": "SendHorizontal",
     "id": "send-horizontal",
-    "sha256": "6cead27615701a946eb75e03194e6ab59a7f89fabd6b269c1f4d9039d09a0f9f"
+    "sha256": "358238581f0049cdc74d9eec03bc67671dfa85dc9546ff2d21339d010a8c5fcd"
   },
   {
     "name": "SendToBack",
@@ -9573,6 +9788,11 @@
     "name": "Shuffle",
     "id": "shuffle",
     "sha256": "632647c8a783ef9d95c1814c9ac1dbaa8e4e17c3b8cc1e8237407faba97f9d04"
+  },
+  {
+    "name": "Shuttlecock",
+    "id": "shuttlecock",
+    "sha256": "19727797869b10bef5381b1c235aebd03eeb004664dd1c7116beb8286c710792"
   },
   {
     "name": "Sidebar",
@@ -10370,6 +10590,11 @@
     "sha256": "2018227c12138f336b43e6b6e1fa07316c64ce6d5b7d41df985769584736336e"
   },
   {
+    "name": "SquareList",
+    "id": "square-list",
+    "sha256": "6b92e9d38c007e974745dafafe35e0cfd7f0d66d74675cd70e4dd6b677eaff55"
+  },
+  {
     "name": "SquareM",
     "id": "square-m",
     "sha256": "7909837a229d5351ecfecf833b6fcba0980e81bb47fa9c28664f1af6585215b5"
@@ -10980,6 +11205,11 @@
     "sha256": "0c8add3810c55ed42d8d22e362fc45b85efa50130ac004d2eed7807236e3945b"
   },
   {
+    "name": "TableTennis",
+    "id": "table-tennis",
+    "sha256": "ca4a265d75f38f7e9203ffbe24c7bcebcece51515576d80139796f436be4fcc8"
+  },
+  {
     "name": "Tablet",
     "id": "tablet",
     "sha256": "914a29cf4494ae836984c03ac43f7442419b7bb29d8f400822093f71d78f7fd9"
@@ -11053,6 +11283,11 @@
     "name": "Telescope",
     "id": "telescope",
     "sha256": "cf11f01449bfeb36fa0eb8812da9d1a5069ea691d13fb4dee4984c26e1f371cc"
+  },
+  {
+    "name": "TennisBall",
+    "id": "tennis-ball",
+    "sha256": "19f729fd7fb84faa2842c0b7cc23be56dd1b586f55c4d494c01c877e9eabf35e"
   },
   {
     "name": "Tent",
@@ -11803,6 +12038,11 @@
     "name": "UserRoundStar",
     "id": "user-round-star",
     "sha256": "37a121ab8bc25e39210ea2c2c4f3af5bd0d2fb048f8fd1db9fa3cbae2fe0b905"
+  },
+  {
+    "name": "UserRoundStethoscope",
+    "id": "user-round-stethoscope",
+    "sha256": "7c9883150be3802aa0b6813be7e1447ce03c846a02cb22b191ad7a53a11f73db"
   },
   {
     "name": "UserRoundX",

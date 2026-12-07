@@ -9,6 +9,7 @@ import (
 
 	"github.com/Cyenoch/mygoicons/lucide"
 	"github.com/Cyenoch/mygoicons/twemoji"
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -50,21 +51,26 @@ func TestConcurrentFirstUse(t *testing.T) {
 }
 
 func TestBundledSoftwareRendering(t *testing.T) {
-	tint := ui.RGB(220, 30, 40)
-	view := func(c *ui.Context) {
-		ui.Column(c).Fill().Padding(8).Gap(8).Background(ui.RGB(255, 255, 255)).AlignItems(ui.Start).Children(func() {
-			ui.Row(c).Gap(8).Children(func() {
-				ui.Icon(c, lucide.Circle()).Size(72, 72).TextColor(tint).Label("tinted")
-				ui.Image(c, twemoji.GrinningFace()).Size(72, 72).Label("emoji")
-				ui.Image(c, twemoji.FlagTaiwan()).Size(72, 72).Label("flag")
-				ui.Image(c, twemoji.ShakingFace()).Size(72, 72).Label("clip")
+	tint := ui.NewSignal(s.RGB(220, 30, 40))
+	view := func() {
+		ui.Column().Style(
+			s.Width(s.Fill), s.Height(s.Fill),
+			s.Padding(8), s.Gap(8),
+			s.Background(s.RGB(255, 255, 255)),
+			s.Align(s.Start),
+		).Children(func() {
+			ui.Row().Style(s.Gap(8)).Children(func() {
+				ui.Icon(lucide.Circle()).Style(s.Width(72), s.Height(72), s.TextColor(tint)).Label("tinted")
+				ui.Image(twemoji.GrinningFace()).Style(s.Width(72), s.Height(72)).Label("emoji")
+				ui.Image(twemoji.FlagTaiwan()).Style(s.Width(72), s.Height(72)).Label("flag")
+				ui.Image(twemoji.ShakingFace()).Style(s.Width(72), s.Height(72)).Label("clip")
 			})
-			ui.Row(c).Gap(8).Children(func() {
-				ui.Icon(c, lucide.Search()).Size(24, 24)
-				ui.Icon(c, lucide.ArrowDown0_1()).Size(24, 24)
-				ui.Icon(c, lucide.ArrowDown01()).Size(24, 24)
-				ui.Image(c, twemoji.ArtistPalette()).Size(48, 48)
-				ui.Image(c, twemoji.Maracas()).Size(48, 48)
+			ui.Row().Style(s.Gap(8)).Children(func() {
+				ui.Icon(lucide.Search()).Style(s.Width(24), s.Height(24))
+				ui.Icon(lucide.ArrowDown0_1()).Style(s.Width(24), s.Height(24))
+				ui.Icon(lucide.ArrowDown01()).Style(s.Width(24), s.Height(24))
+				ui.Image(twemoji.ArtistPalette()).Style(s.Width(48), s.Height(48))
+				ui.Image(twemoji.Maracas()).Style(s.Width(48), s.Height(48))
 			})
 		})
 	}
@@ -85,7 +91,7 @@ func TestBundledSoftwareRendering(t *testing.T) {
 	if got := pixel(circle, .5, 1.0/12); got.R < 190 || got.G > 70 || got.B > 80 {
 		t.Fatalf("Lucide stroke did not take red text color: %v", got)
 	}
-	tint = ui.RGB(20, 70, 220)
+	tint.Set(s.RGB(20, 70, 220))
 	tester.Frame()
 	if got := pixel(circle, .5, 1.0/12); got.B < 190 || got.R > 70 {
 		t.Fatalf("cached SVG did not adopt changed text color: %v", got)
@@ -105,6 +111,15 @@ func TestBundledSoftwareRendering(t *testing.T) {
 	}
 	if got := pixel(clip, 0, 0); got != (color.RGBA{255, 255, 255, 255}) {
 		t.Fatalf("clip example painted outside its face: %v", got)
+	}
+	if u := tester.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked signal reads: %v", u)
+	}
+	if w := tester.OwnedWrites(); len(w) > 0 {
+		t.Fatalf("owned signal writes: %v", w)
+	}
+	if se := tester.StaticEffects(); len(se) > 0 {
+		t.Fatalf("static effects: %v", se)
 	}
 	if path := os.Getenv("MYGO_ICONS_PREVIEW"); path != "" {
 		file, err := os.Create(path)

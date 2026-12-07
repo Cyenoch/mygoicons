@@ -1,6 +1,6 @@
 # Maintaining mygoicons
 
-Use Go 1.27.3 or newer. The checked-in `go.mod` intentionally requires MyGo v0.10.0; the latest-stable compatibility job uses a disposable copy. Raise the minimum only when required by APIs or fixes the project depends on, not merely because a newer release exists. On Linux install `libpangocairo-1.0-0` for software rendering. No Node.js or npm installation is needed.
+Use Go 1.27.3 or newer. The checked-in `go.mod` intentionally requires MyGo v1.0.0-beta.2; the latest-stable compatibility job uses a disposable copy and runs whenever `@latest` is newer than the declared minimum. Raise the minimum only when required by APIs or fixes the project depends on, not merely because a newer release exists. On Linux install `libpangocairo-1.0-0` for software rendering. No Node.js or npm installation is needed.
 
 ## Validate a checkout
 
@@ -85,16 +85,17 @@ gh api -X PUT repos/Cyenoch/mygoicons/actions/permissions/workflow \
 
 The update job needs `contents: write` and `pull-requests: write`. It also uses `actions: write` solely to dispatch read-only CI on the update branch, because pushes made with `GITHUB_TOKEN` do not trigger new CI runs. Other jobs use read-only repository permissions. Checkout credentials are not persisted; only the final PR step enables authenticated Git operations. The update job accepts only default-branch triggers and does not restore executable build caches. Actions are pinned to immutable commits; GitHub Dependabot groups weekly pin updates into reviewable PRs. No third-party service or extra secret is required. Review the PR and its explicitly dispatched CI before merging it.
 
-No-update runs skip Pango setup, full validation and PR operations. Changed updates still pass every pre-commit gate. CI runs on main pushes, version tags, PRs and explicit dispatch, avoiding duplicate branch-push/PR runs. It keeps all supported platforms, latest-stable MyGo, race and WASM coverage. Pango installation is conditional on its absence, and module metadata is checked without raising the minimum MyGo version. Tests shuffle their order to reveal shared state. Linux also runs `python3 .github/scripts/test_update_pr.py`: a temporary local Git remote and a fake GitHub CLI exercise the actual workflow script's PR-failure recovery, cross-date deduplication and preserved branch history without external access.
+No-update runs skip Pango setup, full validation and PR operations. Changed updates still pass every pre-commit gate. CI runs on main pushes, version tags, PRs and explicit dispatch, avoiding duplicate branch-push/PR runs. It keeps all supported platforms, conditional latest-stable MyGo (when `@latest` is newer than `go.mod`), race and WASM coverage. Pango installation is conditional on its absence, and module metadata is checked without raising the minimum MyGo version. Tests shuffle their order to reveal shared state. Linux also runs `python3 .github/scripts/test_update_pr.py`: a temporary local Git remote and a fake GitHub CLI exercise the actual workflow script's PR-failure recovery, cross-date deduplication and preserved branch history without external access.
 
 ## Remote consumer and cost checks
 
 ```sh
+go run ./cmd/verify-consumer -local -add
 go run ./cmd/verify-consumer -version v0.4.0 -add
 go run ./cmd/measure -out measurements.json
 ```
 
-The consumer check uses an empty module cache, disables `go.work`, GOFLAGS and per-user Go configuration, uses the public proxy/checksum database, imports the published path and builds a native app. It runs the fixed generator twice (including `-check`), drops mygoicons from the consumer requirements, and builds a standalone subset that depends only on MyGo and the standard library. With `-add`, it also imports MingCute, checks the remembered selection offline and builds the imported package without a generator dependency. There is no local `replace`. A full pushed commit SHA can be checked before tagging. See [MEASUREMENTS.md](MEASUREMENTS.md) for separate download, compile, binary and runtime costs.
+The consumer check uses an empty module cache, disables `go.work`, GOFLAGS and per-user Go configuration, uses the public proxy/checksum database, imports the icon package and builds a native app matching that revision's MyGo UI API. It runs the generator twice (including `-check`), drops mygoicons from the consumer requirements, and builds a standalone subset that depends only on MyGo and the standard library. With `-add`, it also imports MingCute, checks the remembered selection offline and builds the imported package without a generator dependency. `-local` verifies the current checkout via a temporary module replacement (dropped before building the standalone subset); remote `-version` runs use no local `replace`. A full pushed commit SHA can be checked before tagging. See [MEASUREMENTS.md](MEASUREMENTS.md) for separate download, compile, binary and runtime costs.
 
 ## Release
 
@@ -110,6 +111,6 @@ The consumer check uses an empty module cache, disables `go.work`, GOFLAGS and p
      --notes-file release-notes.md
    ```
 
-5. Wait for tag CI too. Run `go run ./cmd/verify-consumer -version v0.4.0 -add` from the checked checkout; it downloads the remote tag into its own clean module/cache and verifies installation and pinned-generator use. Record release validation and any real limitations. Keep the workspace clean.
+5. Wait for tag CI too. Run `go run ./cmd/verify-consumer -version <tag> -add` from the checked checkout (for example `-version v0.4.0` for the v0.4.0 release, or the newly pushed tag); it downloads the remote tag into its own clean module/cache and verifies installation and pinned-generator use. Record release validation and any real limitations. Keep the workspace clean.
 
 Release notes name the actual npm data versions, Go/MyGo support, API additions and artwork licenses. Do not claim a verified artwork revision when only the npm package and notice snapshots are pinned.
