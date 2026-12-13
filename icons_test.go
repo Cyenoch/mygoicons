@@ -121,6 +121,9 @@ func TestBundledSoftwareRendering(t *testing.T) {
 	if se := tester.StaticEffects(); len(se) > 0 {
 		t.Fatalf("static effects: %v", se)
 	}
+	if dm := tester.DisposedMemos(); len(dm) > 0 {
+		t.Fatalf("disposed memos: %v", dm)
+	}
 	if path := os.Getenv("MYGO_ICONS_PREVIEW"); path != "" {
 		file, err := os.Create(path)
 		if err != nil {

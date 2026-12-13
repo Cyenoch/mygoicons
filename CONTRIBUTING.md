@@ -1,6 +1,6 @@
 # Maintaining mygoicons
 
-Use Go 1.27.3 or newer. The checked-in `go.mod` intentionally requires MyGo v1.0.0-beta.2; the latest-stable compatibility job uses a disposable copy and runs whenever `@latest` is newer than the declared minimum. Raise the minimum only when required by APIs or fixes the project depends on, not merely because a newer release exists. On Linux install `libpangocairo-1.0-0` for software rendering. No Node.js or npm installation is needed.
+Use Go 1.27.3 or newer. The checked-in `go.mod` intentionally requires MyGo v1.0.0-beta.12; the latest-stable compatibility job uses a disposable copy and runs whenever `@latest` is newer than the declared minimum. Raise the minimum only when required by APIs or fixes the project depends on, not merely because a newer release exists. On Linux install `libpangocairo-1.0-0` for software rendering. No Node.js or npm installation is needed.
 
 ## Validate a checkout
 
@@ -9,6 +9,7 @@ go mod download
 go generate ./
 go run ./cmd/catalog -check
 CGO_ENABLED=0 go vet ./...
+go run github.com/egoist/mygo/cmd/mygo@v1.0.0-beta.12 vet .
 CGO_ENABLED=0 go test ./...
 CGO_ENABLED=1 go test -race ./...
 GOOS=js GOARCH=wasm go build ./...

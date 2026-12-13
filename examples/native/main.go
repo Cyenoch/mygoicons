@@ -2,11 +2,9 @@
 package main
 
 import (
-	"container/list"
 	"flag"
 	"fmt"
 	"log"
-	"math"
 	"os"
 	"slices"
 	"strings"
@@ -20,11 +18,6 @@ import (
 type entry = catalog.Icon
 
 var collections = catalog.All()
-
-const (
-	maxRasterEntries = 96
-	maxRasterBytes   = 4 << 20
-)
 
 type resultItem struct {
 	key   string
@@ -41,82 +34,6 @@ type selectedIcon struct {
 type filterKey struct {
 	set   int
 	query string
-}
-
-type rasterKey struct {
-	svg *ui.SVG
-	w   int
-	h   int
-}
-
-type rasterEntry struct {
-	key   rasterKey
-	bmp   *ui.Bitmap
-	bytes int
-}
-
-// rasterCache bounds colored SVG bitmaps in the browser because MyGo's
-// built-in SVG picture cache currently retains every rendered size.
-type rasterCache struct {
-	maxEntries int
-	maxBytes   int
-	totalBytes int
-	order      *list.List
-	items      map[rasterKey]*list.Element
-}
-
-func newRasterCache(maxEntries, maxBytes int) *rasterCache {
-	return &rasterCache{
-		maxEntries: maxEntries,
-		maxBytes:   maxBytes,
-		order:      list.New(),
-		items:      make(map[rasterKey]*list.Element),
-	}
-}
-
-func fitPixelSize(svg *ui.SVG, px int) (int, int) {
-	sw, sh := svg.Size()
-	if sw <= 0 || sh <= 0 || sw == sh {
-		return px, px
-	}
-	if sw > sh {
-		return px, max(1, int(math.Round(float64(px)*float64(sh)/float64(sw))))
-	}
-	return max(1, int(math.Round(float64(px)*float64(sw)/float64(sh)))), px
-}
-
-func (c *rasterCache) get(svg *ui.SVG, px int) *ui.Bitmap {
-	if svg == nil || px <= 0 {
-		return nil
-	}
-	w, h := fitPixelSize(svg, px)
-	key := rasterKey{svg: svg, w: w, h: h}
-	if el, ok := c.items[key]; ok {
-		c.order.MoveToFront(el)
-		return el.Value.(*rasterEntry).bmp
-	}
-	rgba := svg.Image(w, h, nil)
-	bmp := ui.NewBitmap(rgba)
-	size := len(rgba.Pix)
-	for c.order.Len() > 0 && (c.order.Len() >= c.maxEntries || c.totalBytes+size > c.maxBytes) {
-		back := c.order.Back()
-		evicted := c.order.Remove(back).(*rasterEntry)
-		delete(c.items, evicted.key)
-		c.totalBytes -= evicted.bytes
-	}
-	entry := &rasterEntry{key: key, bmp: bmp, bytes: size}
-	c.items[key] = c.order.PushFront(entry)
-	c.totalBytes += size
-	return bmp
-}
-
-func (c *rasterCache) clear() {
-	if c.order.Len() == 0 {
-		return
-	}
-	c.order.Init()
-	clear(c.items)
-	c.totalBytes = 0
 }
 
 var (
@@ -143,7 +60,6 @@ type browser struct {
 	dark     *ui.Signal[bool]
 	status   *ui.Signal[string]
 	list     *ui.ListElement[resultItem, string]
-	rasters  *rasterCache
 	built    int
 }
 
@@ -156,7 +72,6 @@ func newBrowser() *browser {
 		size:     ui.NewSignal(48.0),
 		dark:     ui.NewSignal(false),
 		status:   ui.NewSignal(""),
-		rasters:  newRasterCache(maxRasterEntries, maxRasterBytes),
 	}
 	b.results = ui.NewMemoFunc(func() []resultItem {
 		setIdx := b.set.Get()
@@ -248,10 +163,9 @@ func main() {
 `, set.Prefix, widget, set.Prefix, e.Name, size, size, e.ID)
 }
 
-func (b *browser) showRowIcon(set catalog.Collection, e entry, size float32) {
+func showIcon(set catalog.Collection, e entry, size float32) {
 	if set.Colored {
-		bmp := b.rasters.get(e.SVG(), int(math.Round(float64(size)))*2)
-		ui.Image(bmp).Style(s.Width(size), s.Height(size)).Label(e.ID)
+		ui.Image(e.SVG()).Style(s.Width(size), s.Height(size)).Label(e.ID)
 	} else {
 		ui.Icon(e.SVG()).Style(s.Width(size), s.Height(size)).Label(e.ID)
 	}
@@ -267,9 +181,6 @@ func (b *browser) view() {
 	ui.Watch(func() filterKey {
 		return filterKey{set: b.set.Get(), query: b.query.Get()}
 	}, func(cur, prev filterKey) {
-		if cur.set != prev.set {
-			b.rasters.clear()
-		}
 		items := b.results.Peek()
 		if len(items) > 0 {
 			b.selected.Set(items[0].key)
@@ -333,7 +244,7 @@ func (b *browser) view() {
 							ui.Checkbox(chosen, "").Label("Include " + e.ID).OnChange(func() {
 								b.chosen.Set(key, chosen.Peek())
 							})
-							b.showRowIcon(set, e, 28)
+							showIcon(set, e, 28)
 							ui.Column().Style(s.Gap(4)).Children(func() {
 								ui.Text(e.Name).Style(s.FontSize(14))
 								ui.Text(e.ID).Style(s.FontSize(12))
@@ -375,9 +286,7 @@ func (b *browser) view() {
 							e := set.Icons[it.idx]
 							sz := func() s.Length { return s.Px(float32(b.size.Get())) }
 							if set.Colored {
-								ui.Image(func() ui.ImageSource {
-									return b.rasters.get(e.SVG(), int(math.Round(b.size.Get()))*2)
-								}).Style(s.Width(sz), s.Height(sz)).Label(e.ID)
+								ui.Image(e.SVG()).Style(s.Width(sz), s.Height(sz)).Label(e.ID)
 							} else {
 								ui.Icon(e.SVG()).Style(s.Width(sz), s.Height(sz)).Label(e.ID)
 							}
