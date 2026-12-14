@@ -85,13 +85,13 @@ jobs:
           if git diff --quiet; then
             exit 0
           fi
-          git add sources lucide twemoji catalog/catalog_gen.go
+          git add sources lucide twemoji catalog
           tree=$(git write-tree)
           changed=true
           if git ls-remote --exit-code origin "refs/heads/$branch" \
             > /dev/null 2>&1; then
             git fetch origin "$branch"
-            identity='.collections | map({prefix,version,integrity})'
+            identity='.collections | map({prefix,version,integrity,metadata})'
             proposed=$(jq -Sc "$identity" sources/lock.json)
             existing=$(git show FETCH_HEAD:sources/lock.json |
               jq -Sc "$identity")

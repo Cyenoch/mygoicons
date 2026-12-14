@@ -11,7 +11,37 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/Cyenoch/mygoicons/catalog/lucidemeta"
+	"github.com/Cyenoch/mygoicons/catalog/lucidesvg"
 )
+
+func TestBundledSearchLinksOnlySearch(t *testing.T) {
+	dir := t.TempDir()
+	main := filepath.Join(dir, "main.go")
+	writeProbe(t, main, []byte(`package main
+import "github.com/Cyenoch/mygoicons/lucide"
+func main() { println(lucide.Search()) }`))
+	binary := filepath.Join(dir, "probe.exe")
+	build := exec.CommandContext(t.Context(), "go", "build", "-trimpath", "-o", binary, main)
+	build.Env = append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off")
+	if output, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("build: %v\n%s", err, output)
+	}
+	data, err := os.ReadFile(binary)
+	if err != nil {
+		t.Fatal(err)
+	}
+	search, _ := lucidesvg.Source("search")
+	if !bytes.Contains(data, []byte(search)) || bytes.Count(data, []byte(`viewBox="0 0 24 24"`)) != 1 {
+		t.Fatal("expected exactly the Search artwork")
+	}
+	for _, marker := range []string{"mygoicons/catalog/", "mygoicons/twemoji.", `viewBox="0 0 36 36"`, strings.Join(lucidemeta.Categories(), "\x00")} {
+		if bytes.Contains(data, []byte(marker)) {
+			t.Fatalf("unexpected linked data: %q", marker)
+		}
+	}
+}
 
 func TestGeneratedPackageLinksOnlyUsedIcon(t *testing.T) {
 	dir := t.TempDir()

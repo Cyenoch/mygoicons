@@ -13,6 +13,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"net/url"
 	"os"
@@ -66,7 +67,8 @@ type Collection struct {
 		Icons   int `json:"icons"`
 		Aliases int `json:"aliases"`
 	} `json:"counts"`
-	License License `json:"license"`
+	License  License       `json:"license"`
+	Metadata *MetadataLock `json:"metadata,omitempty"`
 }
 type Lock struct {
 	SchemaVersion int          `json:"schemaVersion"`
@@ -76,12 +78,12 @@ type Lock struct {
 
 // Updater's endpoints and client are injectable for tests. Production uses HTTPS.
 type Updater struct {
-	Root, Registry, GitHub string
-	Client                 *http.Client
+	Root, Registry, GitHub, Codeload string
+	Client                           *http.Client
 }
 
 func New(root string) *Updater {
-	return &Updater{Root: root, Registry: "https://registry.npmjs.org", GitHub: "https://api.github.com", Client: &http.Client{Timeout: 60 * time.Second, CheckRedirect: func(req *http.Request, via []*http.Request) error {
+	return &Updater{Root: root, Registry: "https://registry.npmjs.org", GitHub: "https://api.github.com", Codeload: "https://codeload.github.com", Client: &http.Client{Timeout: 60 * time.Second, CheckRedirect: func(req *http.Request, via []*http.Request) error {
 		if len(via) > 5 || req.URL.Scheme != "https" {
 			return errors.New("unsafe redirect")
 		}
@@ -216,6 +218,9 @@ func (u *Updater) Plan(ctx context.Context, versions map[string]string, acceptLi
 	if err != nil {
 		return nil, "", err
 	}
+	if _, err := Catalog(u.Root, nil); err != nil {
+		return nil, "", err
+	}
 	changes := map[string][]byte{}
 	var report strings.Builder
 	for i := range lock.Collections {
@@ -249,7 +254,11 @@ func (u *Updater) Plan(ctx context.Context, versions map[string]string, acceptLi
 		fetched.License.Notices = slices.Clone(old.License.Notices)
 		fetched.License.NoticeCorrespondence = old.License.NoticeCorrespondence
 		*c = fetched
-		var data struct{ Icons, Aliases map[string]json.RawMessage }
+		var data struct {
+			Icons        map[string]drawing
+			Aliases      map[string]json.RawMessage
+			LastModified int64
+		}
 		if err := json.Unmarshal(files["icons.json"], &data); err != nil {
 			return nil, report.String(), err
 		}
@@ -297,22 +306,13 @@ func (u *Updater) Plan(ctx context.Context, versions map[string]string, acceptLi
 		if c.Prefix == "twemoji" {
 			repo = "jdecked/twemoji"
 		}
-		commitData, err := u.get(ctx, u.GitHub+"/repos/"+repo+"/commits/HEAD", maxMetadata)
+		commit, err := u.noticeCommit(ctx, repo, data.LastModified)
 		if err != nil {
 			return nil, report.String(), err
 		}
-		var commit struct {
-			SHA string `json:"sha"`
-		}
-		if err = json.Unmarshal(commitData, &commit); err != nil {
-			return nil, report.String(), err
-		}
-		if !regexp.MustCompile(`^[0-9a-f]{40}$`).MatchString(commit.SHA) {
-			return nil, report.String(), errors.New("invalid notice commit")
-		}
 		for j := range c.License.Notices {
 			n := &c.License.Notices[j]
-			payload, err := u.get(ctx, u.GitHub+"/repos/"+repo+"/contents/"+url.PathEscape(n.UpstreamPath)+"?ref="+commit.SHA, maxMetadata)
+			payload, err := u.get(ctx, u.GitHub+"/repos/"+repo+"/contents/"+url.PathEscape(n.UpstreamPath)+"?ref="+commit, maxMetadata)
 			if err != nil {
 				return nil, report.String(), err
 			}
@@ -338,8 +338,8 @@ func (u *Updater) Plan(ctx context.Context, versions map[string]string, acceptLi
 				licenseChanged = true
 				fmt.Fprintf(&report, "notice changed: %s\n", n.File)
 			}
-			n.UpstreamRevision = commit.SHA
-			n.URL = "https://raw.githubusercontent.com/" + repo + "/" + commit.SHA + "/" + n.UpstreamPath
+			n.UpstreamRevision = commit
+			n.URL = "https://raw.githubusercontent.com/" + repo + "/" + commit + "/" + n.UpstreamPath
 			n.SHA256 = digest(raw)
 			n.GitBlobSHA1 = blob.SHA
 			n.Bytes = len(raw)
@@ -349,6 +349,16 @@ func (u *Updater) Plan(ctx context.Context, versions map[string]string, acceptLi
 		if licenseChanged && !acceptLicense {
 			return nil, report.String(), errors.New("license/notice changes require review; rerun with -accept-license after reviewing upstream files")
 		}
+		if c.Prefix == "lucide" {
+			raw, archiveSHA, err := u.fetchMetadata(ctx, commit, c.License.Notices[0].SHA256)
+			if err != nil {
+				return nil, report.String(), err
+			}
+			rows, sum := canonical(result.Exports, originals(result.Exports, data.Icons))
+			c.Metadata = &MetadataLock{Commit: commit, ArchiveSHA256: archiveSHA, SHA256: digest(raw), CanonicalCount: len(rows), CanonicalSHA256: sum}
+			changes[filepath.Join("sources", "lucide", "metadata.json")] = raw
+			fmt.Fprintf(&report, "Lucide metadata %s SHA-256 %s, %d canonical IDs SHA-256 %s\n", commit, c.Metadata.SHA256, len(rows), sum)
+		}
 	}
 	if len(changes) > 0 {
 		lock.RetrievedAt = time.Now().UTC().Format("2006-01-02")
@@ -357,7 +367,7 @@ func (u *Updater) Plan(ctx context.Context, versions map[string]string, acceptLi
 		if err != nil {
 			return nil, report.String(), err
 		}
-		changes[filepath.Join("catalog", "catalog_gen.go")] = catalog
+		maps.Copy(changes, catalog)
 	}
 	for file, data := range changes {
 		old, err := os.ReadFile(filepath.Join(u.Root, file))

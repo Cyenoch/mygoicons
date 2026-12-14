@@ -43,14 +43,21 @@
           {
             "file": "LICENSE",
             "upstreamRepository": "https://github.com/lucide-icons/lucide",
-            "upstreamRevision": "149eba0aea48178a5ab1efe2c701de1da94f4be8",
+            "upstreamRevision": "f8feea7a02ea461c9f2a4b4d851512aae6ec933f",
             "upstreamPath": "LICENSE",
-            "url": "https://raw.githubusercontent.com/lucide-icons/lucide/149eba0aea48178a5ab1efe2c701de1da94f4be8/LICENSE",
+            "url": "https://raw.githubusercontent.com/lucide-icons/lucide/f8feea7a02ea461c9f2a4b4d851512aae6ec933f/LICENSE",
             "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
             "gitBlobSHA1": "718bb3f0e44153809972abed31839375804bf652",
             "bytes": 3208
           }
         ]
+      },
+      "metadata": {
+        "commit": "f8feea7a02ea461c9f2a4b4d851512aae6ec933f",
+        "archiveSHA256": "fd1c61d3d2ecc80e208f4a8f91e6cd6632b52b0df6c194668654aa29d8e7926a",
+        "sha256": "895449e6768eb55187702c1acd8a7d545e5526aae27f3e637a17c9594cc09226",
+        "canonicalCount": 2174,
+        "canonicalSHA256": "3af738af0936a8400130dc791a7f0b3a19a0cf225f74a1f294cf2d6f16a10469"
       }
     },
     {

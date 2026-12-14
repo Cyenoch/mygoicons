@@ -6,7 +6,6 @@ import (
 	"flag"
 	"fmt"
 	"os"
-	"path/filepath"
 
 	"github.com/Cyenoch/mygoicons/internal/maint"
 )
@@ -21,20 +20,24 @@ func main() {
 func run() error {
 	check := flag.Bool("check", false, "check without writing")
 	flag.Parse()
-	data, err := maint.Catalog(".", nil)
+	outputs, err := maint.Catalog(".", nil)
 	if err != nil {
 		return err
 	}
-	name := filepath.Join("catalog", "catalog_gen.go")
-	old, err := os.ReadFile(name)
-	if err != nil && !os.IsNotExist(err) {
-		return err
+	for name, data := range outputs {
+		old, err := os.ReadFile(name)
+		if err != nil && !os.IsNotExist(err) {
+			return err
+		}
+		if bytes.Equal(data, old) {
+			continue
+		}
+		if *check {
+			return fmt.Errorf("%s is stale", name)
+		}
+		if err := os.WriteFile(name, data, 0o644); err != nil {
+			return err
+		}
 	}
-	if bytes.Equal(data, old) {
-		return nil
-	}
-	if *check {
-		return fmt.Errorf("catalog/catalog_gen.go is stale")
-	}
-	return os.WriteFile(name, data, 0o644)
+	return nil
 }

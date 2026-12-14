@@ -46,11 +46,11 @@ jobs:
           MYGO_VER=$(go list -m -f '{{.Version}}' github.com/egoist/mygo)
           go run "github.com/egoist/mygo/cmd/mygo@$MYGO_VER" vet .
       - run: go test -shuffle=on ./...
-      - run: go generate ./
+      - run: go generate ./...
+        env:
+          GOPROXY: 'off'
       - name: Check generated collections
-        run: >-
-          git diff --exit-code -- sources lucide twemoji
-          catalog/catalog_gen.go
+        run: git diff --exit-code -- sources lucide twemoji catalog
       - run: go run ./cmd/catalog -check
       - name: Verify update PR idempotency
         if: runner.os == 'Linux'
@@ -62,7 +62,7 @@ jobs:
           git diff --exit-code -- go.mod go.sum
       - name: Check Go formatting
         if: runner.os == 'Linux'
-        run: test -z "$(gofmt -l cmd examples generate internal ./*.go)"
+        run: test -z "$(gofmt -l catalog cmd examples generate internal ./*.go)"
       - name: Test for data races
         if: runner.os == 'Linux'
         env:

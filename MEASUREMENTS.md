@@ -1,5 +1,21 @@
 # Cost measurements
 
+## Optional Lucide tables
+
+Go 1.27.5, MyGo v1.0.0-beta.12, Lucide 1.2.156. Each consumer used `fmt.Println` with the indicated results and `CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags='-s -w'`. Sizes are in bytes. The first two rows matched the same builds at `6d889fc` on both targets.
+
+| Consumer | darwin/arm64 | js/wasm |
+| --- | ---: | ---: |
+| `lucide.Search().Size()` | 7,509,522 | 12,833,560 |
+| `len(catalog.Lucide().Icons)` | 9,062,178 | 15,599,636 |
+| `Search().Size()` and `lucidesvg.Source("search")` | 8,413,378 | 13,720,799 |
+| Lucide catalog and `lucidesvg.Source("search")` | 9,173,474 | 15,697,073 |
+| Lucide catalog, SVG and `lucidemeta.Lookup("search")` | 9,305,650 | 15,822,358 |
+
+Each of the 2,174 canonical SVG strings appeared once in the combined builds, totaling 784,482 bytes. The two dictionaries, row data and legacy bits totaled 118,085 bytes (46,059 gzip level 6). The shared ID and Go name strings added 53,377 bytes before aliases and indexing. The offline snapshot and three generated table files together added 1,509,261 bytes to the checkout.
+
+## Earlier generator measurements
+
 These observations describe Go 1.27.3 on macOS/arm64 (Apple M5 Pro), with MyGo v0.6.3 and Lucide 1.2.147 / Twemoji 1.2.5. They are not performance promises or CI thresholds. Keep runtime, build, executable and module-download costs separate.
 
 ```sh

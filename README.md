@@ -79,6 +79,20 @@ Each `Icon` has its Go `Name`, Iconify `ID`, `SVG` accessor and, for a repeated 
 
 Calling `catalog.Lucide()` keeps all of Lucide in the executable, and only Lucide: collections you do not list are still left out.
 
+Two optional packages let browsers search or export Lucide artwork independently of MyGo.
+
+```go
+import (
+    "github.com/Cyenoch/mygoicons/catalog/lucidemeta"
+    "github.com/Cyenoch/mygoicons/catalog/lucidesvg"
+)
+
+meta, ok := lucidemeta.Lookup("home") // ID "house", Go name "House"
+svg, ok := lucidesvg.Source("home")   // same normalized SVG as lucide.House()
+```
+
+Both accept Iconify IDs and aliases. `Count()` and `At(i)` follow `catalog.Lucide()` with aliases skipped. Persist IDs across updates. `CanonicalDigest()` hashes the ordered IDs with a trailing LF per ID. `lucidemeta.Categories()` and each result's `Tags` and `Categories` are caller-owned. Hidden icons such as `search-large` have `Legacy` set and empty search lists. `SnapshotInfo()` identifies the input commit and checksum. See [cost measurements](MEASUREMENTS.md) and [source provenance](sources/README.md).
+
 ## Find and preview icons
 
 ```sh
@@ -174,7 +188,7 @@ CGO_ENABLED=0 go vet ./...
 go run github.com/egoist/mygo/cmd/mygo@v1.0.0-beta.12 vet .
 CGO_ENABLED=1 go test -race ./...
 go run ./cmd/catalog -check
-git diff --exit-code -- sources lucide twemoji catalog/catalog_gen.go
+git diff --exit-code -- sources lucide twemoji catalog
 GOOS=js GOARCH=wasm go build ./...
 ```
 

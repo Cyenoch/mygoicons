@@ -12,8 +12,13 @@ import (
 	"github.com/Cyenoch/mygoicons/generate"
 )
 
-// Catalog emits the public catalog package's listing of every accessor.
-func Catalog(root string, changes map[string][]byte) ([]byte, error) {
+type drawing struct {
+	Hidden bool `json:"hidden"`
+}
+
+// Catalog emits the public listing and optional Lucide tables together.
+func Catalog(root string, changes map[string][]byte) (map[string][]byte, error) {
+	outputs := map[string][]byte{}
 	read := func(name string) ([]byte, error) {
 		if data, ok := changes[name]; ok {
 			return data, nil
@@ -57,8 +62,12 @@ func Catalog(root string, changes map[string][]byte) ([]byte, error) {
 		if err := readJSON(filepath.Join(dir, "info.json"), &info); err != nil {
 			return nil, err
 		}
-		var source struct{ Icons map[string]json.RawMessage }
-		if err := readJSON(filepath.Join(dir, "icons.json"), &source); err != nil {
+		icons, err := read(filepath.Join(dir, "icons.json"))
+		if err != nil {
+			return nil, err
+		}
+		var source struct{ Icons map[string]drawing }
+		if err := json.Unmarshal(icons, &source); err != nil {
 			return nil, err
 		}
 		var license struct{ SPDX string }
@@ -71,16 +80,14 @@ func Catalog(root string, changes map[string][]byte) ([]byte, error) {
 		} else {
 			label += "; Twitter and Twemoji contributors"
 		}
-		// The drawing's own icon stands for it; its aliases point there.
-		original := make(map[string]string, len(exports))
-		for _, e := range exports {
-			if _, drawn := source.Icons[e.ID]; drawn && original[e.SHA256] == "" {
-				original[e.SHA256] = e.Name
+		original := originals(exports, source.Icons)
+		if c.Prefix == "lucide" {
+			data, err := read(filepath.Join(dir, "metadata.json"))
+			if err != nil {
+				return nil, err
 			}
-		}
-		for _, e := range exports {
-			if original[e.SHA256] == "" {
-				original[e.SHA256] = e.Name
+			if err := lucideTables(outputs, c, icons, data, source.Icons, exports, original); err != nil {
+				return nil, fmt.Errorf("lucide: %w", err)
 			}
 		}
 		name := exportedPrefix(c.Prefix)
@@ -97,7 +104,28 @@ func Catalog(root string, changes map[string][]byte) ([]byte, error) {
 		}
 		out.WriteString("}\n\n")
 	}
-	return format.Source(out.Bytes())
+	data, err := format.Source(out.Bytes())
+	if err != nil {
+		return nil, err
+	}
+	outputs[filepath.Join("catalog", "catalog_gen.go")] = data
+	return outputs, nil
+}
+
+// The drawing's own icon stands for it; its aliases point there.
+func originals(exports []generate.Export, icons map[string]drawing) map[string]string {
+	original := make(map[string]string, len(exports))
+	for _, e := range exports {
+		if _, drawn := icons[e.ID]; drawn && original[e.SHA256] == "" {
+			original[e.SHA256] = e.Name
+		}
+	}
+	for _, e := range exports {
+		if original[e.SHA256] == "" {
+			original[e.SHA256] = e.Name
+		}
+	}
+	return original
 }
 
 // exportedPrefix is a collection prefix as a Go identifier: lucide, Lucide.

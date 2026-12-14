@@ -9,7 +9,8 @@ The `lucide` generated collection contains the artwork distributed as
 `@iconify-json/lucide` 1.2.156. Its Iconify metadata identifies ISC. The complete
 upstream [license](sources/lucide/LICENSE) also includes MIT terms and a list of
 Feather-derived icons. Retain that complete notice when redistributing this
-collection or artwork from it.
+collection, its artwork in `catalog/lucidesvg`, or the official Lucide metadata
+in `catalog/lucidemeta`.
 
 Source: [Lucide](https://github.com/lucide-icons/lucide).
 
