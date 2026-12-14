@@ -10,9 +10,9 @@ import (
 // All returns every bundled collection.
 func All() []Collection { return []Collection{Lucide(), Twemoji()} }
 
-// Lucide returns the Lucide collection, @iconify-json/lucide 1.2.164.
+// Lucide returns the Lucide collection, @iconify-json/lucide 1.2.166.
 func Lucide() Collection {
-	return Collection{Prefix: "lucide", Title: "Lucide", Version: "1.2.164", License: "ISC; Feather-derived artwork: MIT", Colored: false, Icons: lucideIcons}
+	return Collection{Prefix: "lucide", Title: "Lucide", Version: "1.2.166", License: "ISC; Feather-derived artwork: MIT", Colored: false, Icons: lucideIcons}
 }
 
 var lucideIcons = []Icon{
@@ -274,6 +274,7 @@ var lucideIcons = []Icon{
 	{"BetweenVerticalEnd", "between-vertical-end", "", lucide.BetweenVerticalEnd},
 	{"BetweenVerticalStart", "between-vertical-start", "", lucide.BetweenVerticalStart},
 	{"BicepsFlexed", "biceps-flexed", "", lucide.BicepsFlexed},
+	{"BigWave", "big-wave", "", lucide.BigWave},
 	{"Bike", "bike", "", lucide.Bike},
 	{"Binary", "binary", "", lucide.Binary},
 	{"Binoculars", "binoculars", "", lucide.Binoculars},
@@ -409,11 +410,14 @@ var lucideIcons = []Icon{
 	{"CalendarPlus", "calendar-plus", "", lucide.CalendarPlus},
 	{"CalendarPlus2", "calendar-plus-2", "", lucide.CalendarPlus2},
 	{"CalendarRange", "calendar-range", "", lucide.CalendarRange},
+	{"CalendarRss", "calendar-rss", "", lucide.CalendarRss},
 	{"CalendarSearch", "calendar-search", "", lucide.CalendarSearch},
 	{"CalendarSync", "calendar-sync", "", lucide.CalendarSync},
 	{"CalendarX", "calendar-x", "", lucide.CalendarX},
 	{"CalendarX2", "calendar-x-2", "", lucide.CalendarX2},
 	{"Calendars", "calendars", "", lucide.Calendars},
+	{"Camcorder", "camcorder", "", lucide.Camcorder},
+	{"CamcorderOff", "camcorder-off", "", lucide.CamcorderOff},
 	{"Camera", "camera", "", lucide.Camera},
 	{"CameraOff", "camera-off", "", lucide.CameraOff},
 	{"Can", "can", "", lucide.Can},
@@ -1209,6 +1213,7 @@ var lucideIcons = []Icon{
 	{"HouseArrowLeft", "house-arrow-left", "", lucide.HouseArrowLeft},
 	{"HouseArrowRight", "house-arrow-right", "", lucide.HouseArrowRight},
 	{"HouseCog", "house-cog", "", lucide.HouseCog},
+	{"HouseCrackGround", "house-crack-ground", "", lucide.HouseCrackGround},
 	{"HouseHeart", "house-heart", "", lucide.HouseHeart},
 	{"HousePlug", "house-plug", "", lucide.HousePlug},
 	{"HousePlus", "house-plus", "", lucide.HousePlus},
@@ -1224,6 +1229,7 @@ var lucideIcons = []Icon{
 	{"IceSkate", "ice-skate", "", lucide.IceSkate},
 	{"Image", "image", "", lucide.Image},
 	{"ImageDown", "image-down", "", lucide.ImageDown},
+	{"ImageExclamationPoint", "image-exclamation-point", "", lucide.ImageExclamationPoint},
 	{"ImageMinus", "image-minus", "", lucide.ImageMinus},
 	{"ImageOff", "image-off", "", lucide.ImageOff},
 	{"ImagePlay", "image-play", "", lucide.ImagePlay},
@@ -2460,6 +2466,7 @@ var lucideIcons = []Icon{
 	{"Virus", "virus", "", lucide.Virus},
 	{"VirusOff", "virus-off", "", lucide.VirusOff},
 	{"Voicemail", "voicemail", "", lucide.Voicemail},
+	{"Volcano", "volcano", "", lucide.Volcano},
 	{"Volleyball", "volleyball", "", lucide.Volleyball},
 	{"Volume", "volume", "", lucide.Volume},
 	{"Volume1", "volume-1", "", lucide.Volume1},

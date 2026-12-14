@@ -1290,6 +1290,11 @@
     "sha256": "6acbace85ce171eef92aa00997ea31f876e63b438e3a515a5c9c1192004bc34f"
   },
   {
+    "name": "BigWave",
+    "id": "big-wave",
+    "sha256": "ec88fc34f774ff9da047712d3d0016000102952f83df0c3f56561cdcba84a9f8"
+  },
+  {
     "name": "Bike",
     "id": "bike",
     "sha256": "1eabb501d55bcec1cd5b259a1fcc9432305b33271489ced14d8d9087e53d6f9b"
@@ -1965,6 +1970,11 @@
     "sha256": "ec1d15e5eff1e3f9d1cb09a5ded584149792111e2bfd64b318c0c001ceeb250a"
   },
   {
+    "name": "CalendarRss",
+    "id": "calendar-rss",
+    "sha256": "adbfa4b88c89e91c0fedd4a55c3c24fee09e417becdfcb3128c0653f2bbb5037"
+  },
+  {
     "name": "CalendarSearch",
     "id": "calendar-search",
     "sha256": "6475d3e15bb3b336d9d80a94223eb73f8cf81c990b5aea3df196862e11a0b63a"
@@ -1988,6 +1998,16 @@
     "name": "Calendars",
     "id": "calendars",
     "sha256": "6e8dd7cc8dfe203bc92576715544e961bf3d31bf233ded857e541fe51baf296e"
+  },
+  {
+    "name": "Camcorder",
+    "id": "camcorder",
+    "sha256": "09f2e00c8769c4ed2f2a11dfef815d10eaddafaf9f67bcb21a83009e6575ab66"
+  },
+  {
+    "name": "CamcorderOff",
+    "id": "camcorder-off",
+    "sha256": "64aa9bd292546e981fec4c4837534113c0c0e4c29f1818d0428f1fa16d04a348"
   },
   {
     "name": "Camera",
@@ -5965,6 +5985,11 @@
     "sha256": "d23cb921062115a304641f4ff48a7b3de8015f5597d4c311c5523b526a9613fe"
   },
   {
+    "name": "HouseCrackGround",
+    "id": "house-crack-ground",
+    "sha256": "c7f852a8f53c6ad07d82185f2c4d894486178da2ea1735f949f9c8d098012b37"
+  },
+  {
     "name": "HouseHeart",
     "id": "house-heart",
     "sha256": "9f5bd99c76ecf1d86a4e4ecd5a8cc633dad2661f65239193915adc81bedd5ae2"
@@ -6038,6 +6063,11 @@
     "name": "ImageDown",
     "id": "image-down",
     "sha256": "7ea3c85e69a55063158d408eb92eed1907fe184b50cbf907a8ac407b8d6121c5"
+  },
+  {
+    "name": "ImageExclamationPoint",
+    "id": "image-exclamation-point",
+    "sha256": "96ce5c024ee4a657ccf89bb5ca466170b8a5c58ac2c1c115c1e073fbf8432dee"
   },
   {
     "name": "ImageMinus",
@@ -7647,12 +7677,12 @@
   {
     "name": "Mountain",
     "id": "mountain",
-    "sha256": "b0fd0cff2e405e91b8ce1b0d3e50923f0937e99950f7d26cde9981c85dc31231"
+    "sha256": "4b2ef0029f78d1237975bb610a369d29eaa3d69e265bb969f058caace5b27bf7"
   },
   {
     "name": "MountainSnow",
     "id": "mountain-snow",
-    "sha256": "1112185186b6a42a96b1f654f7c12b6da8ab5e460cd2b766db0d3ea61cd7ebf9"
+    "sha256": "26108197f16f5d2b3a8321804cd92a36177bf1f140f0f301a91513caced4e966"
   },
   {
     "name": "Mouse",
@@ -12218,6 +12248,11 @@
     "name": "Voicemail",
     "id": "voicemail",
     "sha256": "284781b3798e30dadf9c56bb9767946159101da126935e29c16a3bf182301f84"
+  },
+  {
+    "name": "Volcano",
+    "id": "volcano",
+    "sha256": "716bdbc02637a2c0aaf49b2c598c919f848a8af17137cbf0bf21752be85c039c"
   },
   {
     "name": "Volleyball",

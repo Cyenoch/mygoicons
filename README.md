@@ -7,14 +7,14 @@
 Typed [Iconify](https://iconify.design) collections for [MyGo](https://github.com/egoist/mygo), with a generator for your own collections. Import a collection, pick a name with editor completion, and pass its `*ui.SVG` to MyGo.
 
 ```sh
-# Current main (MyGo v1.0.0-beta.2, before the next release tag):
+# Current main (MyGo v1.0.0-beta.12, before the next release tag):
 go get github.com/Cyenoch/mygoicons@main
 
 # Latest tagged pre-1.0 release (MyGo v0.10.0 / v0.11.1):
 go get github.com/Cyenoch/mygoicons@v0.4.0
 ```
 
-Requires Go 1.27.3 or later. MyGo v1.0.0-beta.2 is the minimum supported version on `main`; CI also checks the latest stable MyGo release whenever `@latest` is newer than the declared minimum.
+Requires Go 1.27.3 or later. MyGo v1.0.0-beta.12 is the minimum supported version on `main`; CI also checks the latest stable MyGo release whenever `@latest` is newer than the declared minimum.
 
 The MyGo requirement in `go.mod` is a [minimum version](https://go.dev/ref/mod#go-mod-file-require), not an exact version pin or a bounded range. Applications can select a newer MyGo release. CI checks the declared minimum and, once a newer stable release exists, the latest stable release—not every intervening version; newer pre-releases can still introduce breaking changes while MyGo 1.0 is in beta.
 
@@ -85,7 +85,7 @@ Calling `catalog.Lucide()` keeps all of Lucide in the executable, and only Lucid
 # Latest tagged pre-1.0 browser (MyGo v0.10.0):
 go run github.com/Cyenoch/mygoicons/examples/native@v0.4.0
 
-# Or from a checkout of main (MyGo v1.0.0-beta.2):
+# Or from a checkout of main (MyGo v1.0.0-beta.12):
 go run ./examples/native
 ```
 
@@ -171,6 +171,7 @@ Inputs are limited to 64 MiB, 50,000 names, 1 MiB per icon body, 128 alias paren
 go generate ./
 CGO_ENABLED=0 go test ./...
 CGO_ENABLED=0 go vet ./...
+go run github.com/egoist/mygo/cmd/mygo@v1.0.0-beta.12 vet .
 CGO_ENABLED=1 go test -race ./...
 go run ./cmd/catalog -check
 git diff --exit-code -- sources lucide twemoji catalog/catalog_gen.go

@@ -40,6 +40,11 @@ jobs:
           fi
       - run: go mod download
       - run: go vet ./...
+      - name: Check native UI with mygo vet
+        if: runner.os == 'Linux'
+        run: |
+          MYGO_VER=$(go list -m -f '{{.Version}}' github.com/egoist/mygo)
+          go run "github.com/egoist/mygo/cmd/mygo@$MYGO_VER" vet .
       - run: go test -shuffle=on ./...
       - run: go generate ./
       - name: Check generated collections

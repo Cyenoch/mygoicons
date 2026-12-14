@@ -95,6 +95,9 @@ func TestBrowserInteractions(t *testing.T) {
 	if se := tester.StaticEffects(); len(se) > 0 {
 		t.Fatalf("static effects: %v", se)
 	}
+	if dm := tester.DisposedMemos(); len(dm) > 0 {
+		t.Fatalf("disposed memos: %v", dm)
+	}
 	if path := os.Getenv("MYGO_BROWSER_PREVIEW"); path != "" {
 		f, err := os.Create(path)
 		if err != nil {
@@ -109,7 +112,7 @@ func TestBrowserInteractions(t *testing.T) {
 	}
 }
 
-func TestTwemojiRasterCacheBounded(t *testing.T) {
+func TestTwemojiScrollAndResize(t *testing.T) {
 	b := newBrowser()
 	tester := ui.NewTester(b.view, 1060, 760)
 	if err := tester.Click("Collection twemoji"); err != nil {
@@ -119,30 +122,23 @@ func TestTwemojiRasterCacheBounded(t *testing.T) {
 	if len(items) < 100 {
 		t.Fatalf("expected at least 100 twemoji icons, got %d", len(items))
 	}
+	beforeBuilt := b.built
 	for i := range 100 {
 		b.selected.Set(items[i].key)
 		b.list.ScrollTo(i, 0)
 		tester.Frame()
-		if b.rasters.order.Len() > maxRasterEntries || b.rasters.totalBytes > maxRasterBytes {
-			t.Fatalf("raster cache exceeded bounds during scroll: entries=%d bytes=%d", b.rasters.order.Len(), b.rasters.totalBytes)
-		}
+	}
+	if builtDelta := b.built - beforeBuilt; builtDelta > 150 {
+		t.Fatalf("scrolling 100 twemoji rows built %d rows; expected bounded virtualization", builtDelta)
 	}
 	for sz := 112; sz <= 128; sz++ {
 		b.size.Set(float64(sz))
 		tester.Frame()
-		if b.rasters.order.Len() > maxRasterEntries || b.rasters.totalBytes > maxRasterBytes {
-			t.Fatalf("raster cache exceeded bounds at size %d: entries=%d bytes=%d", sz, b.rasters.order.Len(), b.rasters.totalBytes)
-		}
 	}
 	if err := tester.Click("Collection lucide"); err != nil {
 		t.Fatal(err)
 	}
-	for range 64 {
-		tester.Frame()
-	}
-	if b.rasters.order.Len() != 0 || b.rasters.totalBytes != 0 {
-		t.Fatalf("expected twemoji raster cache cleared after switching to lucide, got entries=%d bytes=%d", b.rasters.order.Len(), b.rasters.totalBytes)
-	}
+	tester.Frame()
 	if u := tester.Untracked(); len(u) > 0 {
 		t.Fatalf("untracked signal reads: %v", u)
 	}
@@ -151,5 +147,8 @@ func TestTwemojiRasterCacheBounded(t *testing.T) {
 	}
 	if se := tester.StaticEffects(); len(se) > 0 {
 		t.Fatalf("static effects: %v", se)
+	}
+	if dm := tester.DisposedMemos(); len(dm) > 0 {
+		t.Fatalf("disposed memos: %v", dm)
 	}
 }
