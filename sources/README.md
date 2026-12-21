@@ -22,6 +22,12 @@ compatibility manifest, not an upstream file. Use the network-enabled
 `go run ./cmd/update-icons` maintenance command described in
 [CONTRIBUTING.md](../CONTRIBUTING.md); ordinary generation remains offline.
 
+## Lucide search metadata
+
+`lucide/metadata.json` retains the unexpanded tags and categories from 2,089 `icons/*.json` files and the tags from 57 `groups/*.json` files. Its `commit` comes from the latest Lucide revision at Iconify's `lastModified`. The Lucide `metadata` entry in `lock.json` pins the commit, archive and snapshot SHA-256, canonical count and SHA-256 of LF-terminated canonical IDs. Reproduce the snapshot with `go run ./cmd/update-icons -verify-lucide`. [Upstream archive](https://codeload.github.com/lucide-icons/lucide/tar.gz/f8feea7a02ea461c9f2a4b4d851512aae6ec933f)
+
+Generation expands `$extends` in place, expands `$group` in tags and keeps the first occurrence of each term. All visible Iconify drawings match the upstream IDs, including `clock-4` which shares `clock` artwork. The 86 historical hidden drawings take their legacy status from `icons.json`. [Upstream resolver](https://github.com/lucide-icons/lucide/blob/f8feea7a02ea461c9f2a4b4d851512aae6ec933f/tools/build-helpers/src/resolveMetadataExtends.ts)
+
 ## Notices and their correspondence
 
 Iconify's individual packages split rendering data and license information:
@@ -37,7 +43,7 @@ checked against the respective GitHub Git object ID, and their SHA-256 values ar
 recorded for subsequent local verification.
 
 - Lucide: `lucide/LICENSE`, from
-  <https://github.com/lucide-icons/lucide/tree/c29c276f16590cf017126671535ad8c792be64d8>.
+  <https://github.com/lucide-icons/lucide/tree/f8feea7a02ea461c9f2a4b4d851512aae6ec933f>.
   This includes ISC terms and the additional MIT terms and icon list for
   Feather-derived artwork. The ISC metadata label alone omits that detail.
 - Twemoji: `twemoji/LICENSE`, `twemoji/LICENSE-GRAPHICS`, and the complete

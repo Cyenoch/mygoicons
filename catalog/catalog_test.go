@@ -5,9 +5,12 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/Cyenoch/mygoicons/catalog"
+	"github.com/Cyenoch/mygoicons/catalog/lucidemeta"
+	"github.com/Cyenoch/mygoicons/catalog/lucidesvg"
 )
 
 func TestCollectionsListUsableIcons(t *testing.T) {
@@ -40,12 +43,12 @@ func TestCollectionsListUsableIcons(t *testing.T) {
 	}
 }
 
-// Listing one collection must not carry the other into the executable:
-// Twemoji is ten times Lucide's size.
-func TestListingLucideLeavesTwemojiOut(t *testing.T) {
-	binary := filepath.Join(t.TempDir(), "probe.exe")
-	build := exec.CommandContext(t.Context(), "go", "build", "-o", binary, "./testdata/lucideonly")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
+func buildProbe(t *testing.T, source string) []byte {
+	t.Helper()
+	dir := t.TempDir()
+	binary := filepath.Join(dir, "probe.exe")
+	build := exec.CommandContext(t.Context(), "go", "build", "-trimpath", "-o", binary, source)
+	build.Env = append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off")
 	if output, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("build: %v\n%s", err, output)
 	}
@@ -53,10 +56,34 @@ func TestListingLucideLeavesTwemojiOut(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !bytes.Contains(data, []byte(`viewBox=\"0 0 24 24\"`)) && !bytes.Contains(data, []byte(`viewBox="0 0 24 24"`)) {
-		t.Fatal("the probe holds no Lucide artwork; the check below would prove nothing")
-	}
-	if bytes.Contains(data, []byte(`viewBox="0 0 36 36"`)) {
-		t.Fatal("listing Lucide linked Twemoji artwork")
-	}
+	t.Logf("linked %d bytes", len(data))
+	return data
+}
+
+func TestLucideLinking(t *testing.T) {
+	dictionary := strings.Join(lucidemeta.Categories(), "\x00")
+	search, _ := lucidesvg.Source("search")
+	t.Run("catalog", func(t *testing.T) {
+		data := buildProbe(t, "./testdata/lucideonly")
+		if !bytes.Contains(data, []byte(search)) {
+			t.Fatal("probe missing Lucide artwork")
+		}
+		for _, marker := range []string{"mygoicons/catalog/lucidemeta.", "mygoicons/catalog/lucidesvg.", "mygoicons/catalog/internal/lucideindex.", "mygoicons/twemoji.", `viewBox="0 0 36 36"`, dictionary} {
+			if bytes.Contains(data, []byte(marker)) {
+				t.Fatalf("unexpected linked data: %q", marker)
+			}
+		}
+	})
+	t.Run("shared SVG literals", func(t *testing.T) {
+		data := buildProbe(t, "./testdata/lucidesvg")
+		if bytes.Contains(data, []byte(dictionary)) {
+			t.Fatal("SVGs pulled in metadata")
+		}
+		for _, id := range []string{"search", "search-large", "house"} {
+			svg, _ := lucidesvg.Source(id)
+			if n := bytes.Count(data, []byte(svg)); n != 1 {
+				t.Fatalf("%s linked %d copies", id, n)
+			}
+		}
+	})
 }

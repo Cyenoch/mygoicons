@@ -2765,6 +2765,11 @@
     "sha256": "e1067cfcd0d93b594399a1e72dc32c796af6f033fac3309595cb8fdc36a42d0c"
   },
   {
+    "name": "CircleDollarSignOff",
+    "id": "circle-dollar-sign-off",
+    "sha256": "23addb6e07801db17d596956f2dbbb0d7cb9ae926ea70b80dba74b92e9432069"
+  },
+  {
     "name": "CircleDot",
     "id": "circle-dot",
     "sha256": "c8c30e5c1eed1f68b402eda0419e341711193b6f15c81f30ea08a7ac14710aca"
@@ -3050,6 +3055,11 @@
     "sha256": "b1e257af1c4ea1868a2d3b8752e7f4127bca5ed3a55c4fbcf1dca75491eafc80"
   },
   {
+    "name": "CircleSmallOff",
+    "id": "circle-small-off",
+    "sha256": "36a03e0359f091bb60b91243d7f934e3ed9b7e88ff198ac459e0d2d323db5b79"
+  },
+  {
     "name": "CircleSpeedLines",
     "id": "circle-speed-lines",
     "sha256": "cfeda5d2f53a2d25c41168b046c87c0c7a89ac266e72d475ba47e7c70ae32ef2"
@@ -3078,6 +3088,11 @@
     "name": "CircleX",
     "id": "circle-x",
     "sha256": "1c38131358850338b6ba153df6566ca12f2f45f4b6b85645d4743341e8bcfe18"
+  },
+  {
+    "name": "CirclesSmall",
+    "id": "circles-small",
+    "sha256": "45e14d064c8333248a3abd51d879815029d351b811f84debc9744b650ff8c150"
   },
   {
     "name": "CircuitBoard",
@@ -3288,6 +3303,11 @@
     "name": "ClockPlus",
     "id": "clock-plus",
     "sha256": "7d97a258b2f92b73c980bbf09696211a2b7f88fa32a35dbc547fea47a8d02ebb"
+  },
+  {
+    "name": "ClockX",
+    "id": "clock-x",
+    "sha256": "8899591a8b76f21feadb6741d79d5256c32ea8a5f8dea3ce756dd8bdae561f3c"
   },
   {
     "name": "ClosedCaption",
@@ -4085,6 +4105,11 @@
     "sha256": "c850e74c4426c0c8956f57c50df6c27aeff18e04a467e965ee0dc149324aad3d"
   },
   {
+    "name": "Duck",
+    "id": "duck",
+    "sha256": "d7346c20ae2d224dea29e9ca677040cb64614548ce3ed354e97bc9085a6fac4b"
+  },
+  {
     "name": "Dumbbell",
     "id": "dumbbell",
     "sha256": "648eee6566bd7bc4d53474d226453fc7c703d9da664960e426d4af35c41a7036"
@@ -4143,6 +4168,11 @@
     "name": "Egg",
     "id": "egg",
     "sha256": "239b6636eafa8f0ce95c852df87f62b479f33f01859a0b03b359dc155644fb68"
+  },
+  {
+    "name": "EggCrack",
+    "id": "egg-crack",
+    "sha256": "94147bc252c54b6d7780d34cf8c6d75c57d9fd50fed3102b75dc251762a578ad"
   },
   {
     "name": "EggFried",
@@ -4955,6 +4985,11 @@
     "sha256": "9e2aa8bd0917a0774246dd6292b699db6f06171f37d09d47154e97e4c7caa6cb"
   },
   {
+    "name": "FolderBox",
+    "id": "folder-box",
+    "sha256": "5b20ea500db82189b0063c006d86a9bca16a4828827ddaf6f783ec9416844176"
+  },
+  {
     "name": "FolderCheck",
     "id": "folder-check",
     "sha256": "d35056eaffb7fb5bee8754a8b050403033262a29aff166f587bf03195d6e4fb4"
@@ -5673,6 +5708,11 @@
     "name": "Hammer",
     "id": "hammer",
     "sha256": "7713a62da4e801e59e9ba479ac3da0c738956f1846f5ce1a8f6d02240cd1952e"
+  },
+  {
+    "name": "HammerBallPeen",
+    "id": "hammer-ball-peen",
+    "sha256": "c04583b03d5babf2507cd0212b07820693b2f58aac5bab08c0ee1642cf7dfb10"
   },
   {
     "name": "Hand",
@@ -6463,6 +6503,11 @@
     "name": "LeafyGreen",
     "id": "leafy-green",
     "sha256": "3c8bbc6649754d2c19635ba547abe1dee0e33a54d2453fe58232ff6fab1957a4"
+  },
+  {
+    "name": "Leather",
+    "id": "leather",
+    "sha256": "7072fdc2846f9de60a193f251c19799dc339e26ff72bc12b46a4da85261ff03a"
   },
   {
     "name": "Lectern",
@@ -9645,6 +9690,11 @@
     "sha256": "58b10c92fa5892b329cffa83d15c775570c552e5a29255c32a39b4a50f786cd3"
   },
   {
+    "name": "ShieldArrowRightEnter",
+    "id": "shield-arrow-right-enter",
+    "sha256": "0604e18b82956bdc8d8b9a19c1ca2bea2423264cdd835caa86429ee03ca37ee6"
+  },
+  {
     "name": "ShieldBan",
     "id": "shield-ban",
     "sha256": "ee71fa81893c01abc9522b12d0f5ed341f53ca6c2574fb15e1f7d659636c643b"
@@ -11220,6 +11270,11 @@
     "sha256": "52b41478ade3e13b71a60ea347baa4de655b207f665209ba5686afdbf13c0fd2"
   },
   {
+    "name": "TableDictionary",
+    "id": "table-dictionary",
+    "sha256": "500fbd76ac537d84f386a6cabb2b60a49652ef7f2e6c188d69f3fae18c095d0e"
+  },
+  {
     "name": "TableOfContents",
     "id": "table-of-contents",
     "sha256": "8deb03e7b5ce8d4d4ddfa23eed3d3907ab2523fc55f42019eda18d9e0b52e096"
@@ -11770,6 +11825,11 @@
     "sha256": "b7a98bd3e335c2408fc3e7b96884221d2d57d7224da266b5fbf742664e50e286"
   },
   {
+    "name": "Trowel",
+    "id": "trowel",
+    "sha256": "4bd0e3560e09e8f69f72c801e551e6b57c61bb731b6005dfbdc047ad651a2e80"
+  },
+  {
     "name": "Truck",
     "id": "truck",
     "sha256": "1bf27b28967e44de09fd9e1e26593193797d53bcc37d963b077c7ffc10ac7e7c"
@@ -12000,6 +12060,11 @@
     "sha256": "6f3f31163b0a8ba99768c03618d3e9ab91da5f416c4bb0560391881f8e766066"
   },
   {
+    "name": "UserQuestionMark",
+    "id": "user-question-mark",
+    "sha256": "a9b9a3bb12c217d171e6b05cfc208ca48a441672c356a26b76d82f405bd346ae"
+  },
+  {
     "name": "UserRound",
     "id": "user-round",
     "sha256": "c08c85cbfe6a6275331402d43a10ca281e56fbaf2a300ddcf6e11fc67bbddf3d"
@@ -12053,6 +12118,11 @@
     "name": "UserRoundPlus",
     "id": "user-round-plus",
     "sha256": "6f3f31163b0a8ba99768c03618d3e9ab91da5f416c4bb0560391881f8e766066"
+  },
+  {
+    "name": "UserRoundQuestionMark",
+    "id": "user-round-question-mark",
+    "sha256": "9edc49308cdfe13ef6f7ac84d574694f9a3c51039a579caa70ab660e9b4aeaa0"
   },
   {
     "name": "UserRoundSearch",
@@ -12328,6 +12398,11 @@
     "name": "WandSparkles",
     "id": "wand-sparkles",
     "sha256": "2d87aeb484a0414c2a236a06badfe887d51ce24a933579a0762c023876967343"
+  },
+  {
+    "name": "Wardrobe",
+    "id": "wardrobe",
+    "sha256": "b0859be38f161f9ebc2636d7bf7ef24105d9fddabd9f8efca8db92448b15c21f"
   },
   {
     "name": "Warehouse",

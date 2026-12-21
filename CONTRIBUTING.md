@@ -13,7 +13,7 @@ go run github.com/egoist/mygo/cmd/mygo@v1.0.0-beta.12 vet .
 CGO_ENABLED=0 go test ./...
 CGO_ENABLED=1 go test -race ./...
 GOOS=js GOARCH=wasm go build ./...
-git diff --exit-code -- sources lucide twemoji catalog/catalog_gen.go
+git diff --exit-code -- sources lucide twemoji catalog
 ```
 
 Tests cover full regeneration and raw-source hashes, the pinned official Iconify oracle, concurrent first-use caches, software rendering of color/size/clip/rotation/gradients, native browser interactions and clipboard contents, virtualized row construction, and linking full, compatibility-alias and one-icon packages. The linker tests run with the module proxy disabled after dependencies have been downloaded. Their context deadlines guard hung subprocesses; no timing threshold decides correctness.
@@ -35,6 +35,9 @@ The package is generated in a temporary sibling directory before replacement. A 
 go run ./cmd/update-icons -versions lucide
 go run ./cmd/update-icons -versions twemoji
 
+# Re-download the locked upstream Lucide archive and compare the snapshot.
+go run ./cmd/update-icons -verify-lucide
+
 # Preview latest stable inputs; does not modify repository files.
 go run ./cmd/update-icons -check
 
@@ -46,6 +49,8 @@ go run ./cmd/update-icons -lucide 1.2.156 -twemoji 1.2.5
 ```
 
 The network-enabled tool resolves `latest` only as a discovery step, then fetches exact version metadata and its registry-origin archive. It checks package name/version and SHA-512 integrity before parsing. HTTP responses are bounded to 32 MiB for archives and 8 MiB for metadata, with a 60-second request timeout and at most five HTTPS redirects. Archives allow at most 128 regular-file/directory entries, 64 MiB per entry and 96 MiB total expanded data; JSON metadata entries allow 8 MiB. Links, special entries, duplicate entries and escaping paths fail. Generator limits apply afterward.
+
+For a new Lucide version, the updater selects the last upstream commit at or before Iconify's `lastModified` and checks its license and official metadata against the visible Iconify drawings. A mismatch stops the update for investigation. The Lucide source archive has its own reader limited to 96 MiB expanded and 1 MiB per selected file. Offline `go run ./cmd/catalog -check` checks the canonical order, snapshot and generated tables.
 
 The updater verifies existing files against `sources/lock.json`, builds all outputs in memory, checks compatibility, and stages replacements in `.iconify-update/` before touching tracked files. Ordinary write failures restore previous files. An interrupted update leaves a journal and blocks further writes; restore with:
 

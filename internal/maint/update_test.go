@@ -59,6 +59,16 @@ func fixture(t *testing.T) (string, Lock) {
 	for _, prefix := range []string{"lucide", "twemoji"} {
 		c := Collection{Prefix: prefix, Package: "@iconify-json/" + prefix, Version: "1.0.0", Files: map[string]Digest{}, License: License{Metadata: json.RawMessage(`{"spdx":"MIT"}`), Notices: []Notice{{File: "LICENSE", UpstreamPath: "LICENSE", SHA256: digest([]byte("notice")), Bytes: 6}}}}
 		files := map[string][]byte{"icons.json": []byte(fmt.Sprintf(`{"prefix":%q,"icons":{"a":{"body":"<path d=\"M0 0h1\"/>"}}}`, prefix)), "info.json": []byte(`{"license":{"spdx":"MIT"}}`), "package.json": []byte(fmt.Sprintf(`{"name":%q,"version":"1.0.0"}`, c.Package))}
+		if prefix == "lucide" {
+			commit := strings.Repeat("0", 40)
+			data := []byte(`{"commit":"` + commit + `","icons":{"a":{"tags":["one"],"categories":["tools"]}},"groups":{}}`)
+			c.Metadata = &MetadataLock{Commit: commit, ArchiveSHA256: digest(nil), SHA256: digest(data), CanonicalCount: 1, CanonicalSHA256: digest([]byte("a\n"))}
+			c.License.Notices[0].UpstreamRevision = commit
+			put(t, root, "sources/lucide/metadata.json", data)
+			for _, dir := range []string{"lucidesvg", "lucidemeta", "internal/lucideindex"} {
+				put(t, root, "catalog/"+dir+"/data_gen.go", nil)
+			}
+		}
 		for name, data := range files {
 			put(t, root, "sources/"+prefix+"/"+name, data)
 			c.Files[name] = Digest{SHA256: digest(data), Bytes: len(data)}
@@ -77,11 +87,11 @@ func fixture(t *testing.T) (string, Lock) {
 	return root, lock
 }
 func TestPlanOfflineAndConsistency(t *testing.T) {
-	for _, scenario := range []string{"success", "integrity", "identity", "compatibility", "license", "late-failure"} {
+	for _, scenario := range []string{"success", "integrity", "identity", "compatibility", "license", "late-failure", "misaligned", "wrong-commit"} {
 		t.Run(scenario, func(t *testing.T) {
 			root, _ := fixture(t)
 			before := snapshot(t, root)
-			files := map[string][]byte{"package/icons.json": []byte(`{"prefix":"lucide","icons":{"a":{"body":"<path d=\"M0 0h1\"/>"},"b":{"body":"<circle r=\"2\"/>"}}}`), "package/info.json": []byte(`{"license":{"spdx":"MIT"}}`), "package/package.json": []byte(`{"name":"@iconify-json/lucide","version":"1.1.0"}`)}
+			files := map[string][]byte{"package/icons.json": []byte(`{"prefix":"lucide","lastModified":1794899642,"icons":{"a":{"body":"<path d=\"M0 0h1\"/>"},"b":{"body":"<circle r=\"2\"/>"}}}`), "package/info.json": []byte(`{"license":{"spdx":"MIT"}}`), "package/package.json": []byte(`{"name":"@iconify-json/lucide","version":"1.1.0"}`)}
 			if scenario == "compatibility" {
 				files["package/icons.json"] = []byte(`{"prefix":"lucide","icons":{"b":{"body":"<circle/>"}}}`)
 			}
@@ -97,6 +107,15 @@ func TestPlanOfflineAndConsistency(t *testing.T) {
 			if scenario == "integrity" {
 				integrity = "sha512-AAAA"
 			}
+			base := "lucide-" + strings.Repeat("1", 40) + "/"
+			if scenario == "wrong-commit" {
+				base = "lucide-wrong/"
+			}
+			upstream := map[string][]byte{base + "LICENSE": []byte("notice"), base + "icons/a.json": []byte(`{"tags":["one"],"categories":["tools"]}`)}
+			if scenario != "misaligned" {
+				upstream[base+"icons/b.json"] = []byte(`{"tags":["two"],"categories":["tools"]}`)
+			}
+			metadata := archive(t, upstream)
 			var server *httptest.Server
 			server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				switch {
@@ -104,8 +123,10 @@ func TestPlanOfflineAndConsistency(t *testing.T) {
 					w.Write(tgz)
 				case strings.HasSuffix(r.URL.Path, "/1.1.0"):
 					w.Write(marshal(map[string]any{"name": "@iconify-json/lucide", "version": "1.1.0", "dist": map[string]string{"tarball": server.URL + "/tarball", "integrity": integrity}}))
-				case strings.HasSuffix(r.URL.Path, "/commits/HEAD"):
-					w.Write([]byte(`{"sha":"1111111111111111111111111111111111111111"}`))
+				case strings.HasSuffix(r.URL.Path, "/commits") && r.URL.Query().Get("until") == "2026-11-17T07:14:02Z":
+					w.Write([]byte(`[{"sha":"1111111111111111111111111111111111111111"}]`))
+				case strings.HasSuffix(r.URL.Path, "/tar.gz/"+strings.Repeat("1", 40)):
+					w.Write(metadata)
 				case strings.Contains(r.URL.Path, "/contents/"):
 					if scenario == "late-failure" {
 						http.Error(w, "failed", 500)
@@ -122,6 +143,7 @@ func TestPlanOfflineAndConsistency(t *testing.T) {
 			u := New(root)
 			u.Registry = server.URL
 			u.GitHub = server.URL
+			u.Codeload = server.URL
 			u.Client = server.Client()
 			changes, report, err := u.Plan(t.Context(), map[string]string{"lucide": "1.1.0", "twemoji": "1.0.0"}, false)
 			if !equalSnapshots(before, snapshot(t, root)) {
@@ -142,12 +164,21 @@ func TestPlanOfflineAndConsistency(t *testing.T) {
 			if err = Apply(root, changes); err != nil {
 				t.Fatal(err)
 			}
-			if _, err = u.load(); err != nil {
+			lock, err := u.load()
+			if err != nil {
 				t.Fatal("applied inconsistent source lock", err)
+			}
+			if err := u.VerifyLucide(t.Context()); err != nil {
+				t.Fatal(err)
 			}
 			again, _, err := u.Plan(t.Context(), map[string]string{"lucide": "1.1.0", "twemoji": "1.0.0"}, false)
 			if err != nil || len(again) != 0 {
 				t.Fatal("same version not a no-op", err)
+			}
+			lock.Collections[0].Metadata.ArchiveSHA256 = digest(nil)
+			put(t, root, "sources/lock.json", marshal(lock))
+			if err := u.VerifyLucide(t.Context()); err == nil {
+				t.Fatal("changed archive checksum accepted")
 			}
 		})
 	}

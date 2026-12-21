@@ -10,9 +10,9 @@ import (
 // All returns every bundled collection.
 func All() []Collection { return []Collection{Lucide(), Twemoji()} }
 
-// Lucide returns the Lucide collection, @iconify-json/lucide 1.2.166.
+// Lucide returns the Lucide collection, @iconify-json/lucide 1.2.168.
 func Lucide() Collection {
-	return Collection{Prefix: "lucide", Title: "Lucide", Version: "1.2.166", License: "ISC; Feather-derived artwork: MIT", Colored: false, Icons: lucideIcons}
+	return Collection{Prefix: "lucide", Title: "Lucide", Version: "1.2.168", License: "ISC; Feather-derived artwork: MIT", Colored: false, Icons: lucideIcons}
 }
 
 var lucideIcons = []Icon{
@@ -569,6 +569,7 @@ var lucideIcons = []Icon{
 	{"CircleDashedCheck", "circle-dashed-check", "", lucide.CircleDashedCheck},
 	{"CircleDivide", "circle-divide", "", lucide.CircleDivide},
 	{"CircleDollarSign", "circle-dollar-sign", "", lucide.CircleDollarSign},
+	{"CircleDollarSignOff", "circle-dollar-sign-off", "", lucide.CircleDollarSignOff},
 	{"CircleDot", "circle-dot", "", lucide.CircleDot},
 	{"CircleDotDashed", "circle-dot-dashed", "", lucide.CircleDotDashed},
 	{"CircleEllipsis", "circle-ellipsis", "", lucide.CircleEllipsis},
@@ -626,12 +627,14 @@ var lucideIcons = []Icon{
 	{"CircleSlash2", "circle-slash-2", "", lucide.CircleSlash2},
 	{"CircleSlashed", "circle-slashed", "CircleSlash2", lucide.CircleSlashed},
 	{"CircleSmall", "circle-small", "", lucide.CircleSmall},
+	{"CircleSmallOff", "circle-small-off", "", lucide.CircleSmallOff},
 	{"CircleSpeedLines", "circle-speed-lines", "", lucide.CircleSpeedLines},
 	{"CircleStar", "circle-star", "", lucide.CircleStar},
 	{"CircleStop", "circle-stop", "", lucide.CircleStop},
 	{"CircleUser", "circle-user", "", lucide.CircleUser},
 	{"CircleUserRound", "circle-user-round", "", lucide.CircleUserRound},
 	{"CircleX", "circle-x", "", lucide.CircleX},
+	{"CirclesSmall", "circles-small", "", lucide.CirclesSmall},
 	{"CircuitBoard", "circuit-board", "", lucide.CircuitBoard},
 	{"Citrus", "citrus", "", lucide.Citrus},
 	{"Clapperboard", "clapperboard", "", lucide.Clapperboard},
@@ -674,6 +677,7 @@ var lucideIcons = []Icon{
 	{"ClockExclamationPoint", "clock-exclamation-point", "", lucide.ClockExclamationPoint},
 	{"ClockFading", "clock-fading", "", lucide.ClockFading},
 	{"ClockPlus", "clock-plus", "", lucide.ClockPlus},
+	{"ClockX", "clock-x", "", lucide.ClockX},
 	{"ClosedCaption", "closed-caption", "", lucide.ClosedCaption},
 	{"Cloud", "cloud", "", lucide.Cloud},
 	{"CloudAlert", "cloud-alert", "CloudExclamationPoint", lucide.CloudAlert},
@@ -833,6 +837,7 @@ var lucideIcons = []Icon{
 	{"Droplets", "droplets", "", lucide.Droplets},
 	{"Drum", "drum", "", lucide.Drum},
 	{"Drumstick", "drumstick", "", lucide.Drumstick},
+	{"Duck", "duck", "", lucide.Duck},
 	{"Dumbbell", "dumbbell", "", lucide.Dumbbell},
 	{"Ear", "ear", "", lucide.Ear},
 	{"EarOff", "ear-off", "", lucide.EarOff},
@@ -845,6 +850,7 @@ var lucideIcons = []Icon{
 	{"Edit2", "edit-2", "Pen", lucide.Edit2},
 	{"Edit3", "edit-3", "PenLine", lucide.Edit3},
 	{"Egg", "egg", "", lucide.Egg},
+	{"EggCrack", "egg-crack", "", lucide.EggCrack},
 	{"EggFried", "egg-fried", "", lucide.EggFried},
 	{"EggOff", "egg-off", "", lucide.EggOff},
 	{"EighthNote", "eighth-note", "", lucide.EighthNote},
@@ -1007,6 +1013,7 @@ var lucideIcons = []Icon{
 	{"Folder", "folder", "", lucide.Folder},
 	{"FolderArchive", "folder-archive", "", lucide.FolderArchive},
 	{"FolderBookmark", "folder-bookmark", "", lucide.FolderBookmark},
+	{"FolderBox", "folder-box", "", lucide.FolderBox},
 	{"FolderCheck", "folder-check", "", lucide.FolderCheck},
 	{"FolderClock", "folder-clock", "", lucide.FolderClock},
 	{"FolderClosed", "folder-closed", "", lucide.FolderClosed},
@@ -1151,6 +1158,7 @@ var lucideIcons = []Icon{
 	{"Ham", "ham", "", lucide.Ham},
 	{"Hamburger", "hamburger", "", lucide.Hamburger},
 	{"Hammer", "hammer", "", lucide.Hammer},
+	{"HammerBallPeen", "hammer-ball-peen", "", lucide.HammerBallPeen},
 	{"Hand", "hand", "", lucide.Hand},
 	{"HandCoins", "hand-coins", "", lucide.HandCoins},
 	{"HandFist", "hand-fist", "", lucide.HandFist},
@@ -1309,6 +1317,7 @@ var lucideIcons = []Icon{
 	{"LayoutTemplate", "layout-template", "", lucide.LayoutTemplate},
 	{"Leaf", "leaf", "", lucide.Leaf},
 	{"LeafyGreen", "leafy-green", "", lucide.LeafyGreen},
+	{"Leather", "leather", "", lucide.Leather},
 	{"Lectern", "lectern", "", lucide.Lectern},
 	{"Lens", "lens", "", lucide.Lens},
 	{"LensConcave", "lens-concave", "", lucide.LensConcave},
@@ -1945,6 +1954,7 @@ var lucideIcons = []Icon{
 	{"ShelvingUnit", "shelving-unit", "", lucide.ShelvingUnit},
 	{"Shield", "shield", "", lucide.Shield},
 	{"ShieldAlert", "shield-alert", "ShieldExclamationPoint", lucide.ShieldAlert},
+	{"ShieldArrowRightEnter", "shield-arrow-right-enter", "", lucide.ShieldArrowRightEnter},
 	{"ShieldBan", "shield-ban", "", lucide.ShieldBan},
 	{"ShieldCheck", "shield-check", "", lucide.ShieldCheck},
 	{"ShieldClose", "shield-close", "ShieldX", lucide.ShieldClose},
@@ -2260,6 +2270,7 @@ var lucideIcons = []Icon{
 	{"TableCellsSplit", "table-cells-split", "", lucide.TableCellsSplit},
 	{"TableColumnsSplit", "table-columns-split", "", lucide.TableColumnsSplit},
 	{"TableConfig", "table-config", "Columns3Cog", lucide.TableConfig},
+	{"TableDictionary", "table-dictionary", "", lucide.TableDictionary},
 	{"TableOfContents", "table-of-contents", "", lucide.TableOfContents},
 	{"TableProperties", "table-properties", "", lucide.TableProperties},
 	{"TableRowsSplit", "table-rows-split", "", lucide.TableRowsSplit},
@@ -2370,6 +2381,7 @@ var lucideIcons = []Icon{
 	{"TrianglesCenterlineDashedHorizontal", "triangles-centerline-dashed-horizontal", "CaretsToAxisDashedHorizontal", lucide.TrianglesCenterlineDashedHorizontal},
 	{"TrianglesCenterlineDashedVertical", "triangles-centerline-dashed-vertical", "CaretsToAxisDashedVertical", lucide.TrianglesCenterlineDashedVertical},
 	{"Trophy", "trophy", "", lucide.Trophy},
+	{"Trowel", "trowel", "", lucide.Trowel},
 	{"Truck", "truck", "", lucide.Truck},
 	{"TruckElectric", "truck-electric", "", lucide.TruckElectric},
 	{"TubeLotion", "tube-lotion", "", lucide.TubeLotion},
@@ -2416,6 +2428,7 @@ var lucideIcons = []Icon{
 	{"UserPen", "user-pen", "", lucide.UserPen},
 	{"UserPlus", "user-plus", "", lucide.UserPlus},
 	{"UserPlus2", "user-plus-2", "UserRoundPlus", lucide.UserPlus2},
+	{"UserQuestionMark", "user-question-mark", "", lucide.UserQuestionMark},
 	{"UserRound", "user-round", "", lucide.UserRound},
 	{"UserRoundArrowLeft", "user-round-arrow-left", "", lucide.UserRoundArrowLeft},
 	{"UserRoundCheck", "user-round-check", "", lucide.UserRoundCheck},
@@ -2427,6 +2440,7 @@ var lucideIcons = []Icon{
 	{"UserRoundMinus", "user-round-minus", "", lucide.UserRoundMinus},
 	{"UserRoundPen", "user-round-pen", "", lucide.UserRoundPen},
 	{"UserRoundPlus", "user-round-plus", "", lucide.UserRoundPlus},
+	{"UserRoundQuestionMark", "user-round-question-mark", "", lucide.UserRoundQuestionMark},
 	{"UserRoundSearch", "user-round-search", "", lucide.UserRoundSearch},
 	{"UserRoundShield", "user-round-shield", "", lucide.UserRoundShield},
 	{"UserRoundStar", "user-round-star", "", lucide.UserRoundStar},
@@ -2482,6 +2496,7 @@ var lucideIcons = []Icon{
 	{"Wand", "wand", "", lucide.Wand},
 	{"Wand2", "wand-2", "WandSparkles", lucide.Wand2},
 	{"WandSparkles", "wand-sparkles", "", lucide.WandSparkles},
+	{"Wardrobe", "wardrobe", "", lucide.Wardrobe},
 	{"Warehouse", "warehouse", "", lucide.Warehouse},
 	{"WarehouseWaves", "warehouse-waves", "", lucide.WarehouseWaves},
 	{"WashingMachine", "washing-machine", "", lucide.WashingMachine},

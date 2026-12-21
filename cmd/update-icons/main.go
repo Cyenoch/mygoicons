@@ -22,6 +22,7 @@ func run() error {
 	lucide := flag.String("lucide", "", "exact Lucide version; empty queries latest")
 	twemoji := flag.String("twemoji", "", "exact Twemoji version; empty queries latest")
 	list := flag.String("versions", "", "list available versions: lucide or twemoji")
+	verify := flag.Bool("verify-lucide", false, "download and verify the locked Lucide metadata archive only")
 	check := flag.Bool("check", false, "preview only; never write")
 	accept := flag.Bool("accept-license", false, "accept reviewed license and notice changes")
 	recover := flag.Bool("recover", false, "restore an interrupted transaction")
@@ -34,6 +35,9 @@ func run() error {
 		return maint.Recover(*root)
 	}
 	u := maint.New(*root)
+	if *verify {
+		return u.VerifyLucide(context.Background())
+	}
 	if *list != "" {
 		v, err := u.Versions(context.Background(), *list)
 		if err != nil {
